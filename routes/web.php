@@ -69,12 +69,15 @@ Route::view('/schedules/edit', 'admin.schedules.edit')->name('schedules.edit');
 Route::view('/schedule', 'admin.schedules.index');
 
 // ESPECIALIDADES
-Route::get('/specialties', [SpecialtyController::class, 'index']) ->name('specialties.index');
+Route::get('/specialties', [SpecialtyController::class, 'index'])->name('specialties.index');
 Route::get('/specialties/create', [SpecialtyController::class, 'create'])->name('specialties.create');
-Route::post('/specialties', [SpecialtyController::class, 'store'])->name('specialties.store');
-Route::get('/specialties/{id}/edit', [SpecialtyController::class, 'edit'])->name('specialties.edit');
+Route::post('/specialties', [SpecialtyController::class, 'store']) ->name('specialties.store');
+Route::get('/specialties/{id}/edit', [SpecialtyController::class, 'edit']) ->name('specialties.edit');
 Route::put('/specialties/{id}', [SpecialtyController::class, 'update']) ->name('specialties.update');
-Route::delete('/specialties/{id}', [SpecialtyController::class, 'destroy']) ->name('specialties.destroy');
+Route::delete('/specialties/{id}', [SpecialtyController::class, 'destroy'])->name('specialties.destroy');
+Route::post('/departments', [SpecialtyController::class, 'storeDepartment'])->name('departments.store');
+Route::post('/positions', [SpecialtyController::class, 'storePosition']) ->name('positions.store');
+Route::post('/qualifications', [SpecialtyController::class, 'storeQualification'])->name('qualifications.store');
 
 // FUNCIONÁRIOS
 Route::view('/employees', 'admin.employees.index')->name('employees.index');
@@ -139,3 +142,12 @@ Route::get('/patients/{patient}/edit', [PatientController::class, 'edit'])->name
 Route::put('/patients/{patient}', [PatientController::class, 'update']) ->name('patients.update');
 Route::delete('/patients/{patient}', [PatientController::class, 'destroy'])->name('patients.destroy');
 Route::get('/patients/{id}', [PatientController::class, 'show'])->name('patients.show');
+
+
+
+// EXAMES LABORATORIAIS
+Route::view('/exams', 'admin.exams.index')->name('exams.index');
+
+Route::view('/exams/create', 'admin.exams.create')->name('exams.create');
+
+Route::view('/exams/edit', 'admin.exams.edit')->name('exams.edit');

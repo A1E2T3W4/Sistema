@@ -14,7 +14,7 @@
       <!-- App brand starts -->
       <div class="app-brand ms-3">
         <a href="{{ route('dashboard') }}" class="d-lg-block d-none">
-          <h1 style="color: white; font-family: Arial, Helvetica, sans-serif; font-weight: bolder;">Hospital</h1>
+          <h1 style="color: white; font-family: Arial, Helvetica, sans-serif; font-weight: bolder;">SGH</h1>
         </a>
 
 
@@ -116,46 +116,10 @@
               <!-- Scroll starts -->
               <div class="scroll300">
 
-                <!-- Messages list starts -->
-                <div class="p-3">
-                  <div class="d-flex py-2">
-                    <img src="{{ url('assets/images/user3.png') }}" class="img-shadow img-3x me-3 rounded-5"
-                      alt="Hospital Admin Templates">
-                    <div class="m-0">
-                      <h6 class="mb-1 fw-semibold">Nick Gonzalez</h6>
-                      <p class="mb-1">
-                        Appointed as a new President 2014-2025
-                      </p>
-                      <p class="small m-0 opacity-50">Today, 07:30pm</p>
-                    </div>
-                  </div>
-                  <div class="d-flex py-2">
-                    <img src="{{ url('assets/images/user1.png') }}" class="img-shadow img-3x me-3 rounded-5"
-                      alt="Hospital Admin Templates">
-                    <div class="m-0">
-                      <h6 class="mb-1 fw-semibold">Clyde Fowler</h6>
-                      <p class="mb-1">
-                        Congratulate, James for new job.
-                      </p>
-                      <p class="small m-0 opacity-50">Today, 08:00pm</p>
-                    </div>
-                  </div>
-                  <div class="d-flex py-2">
-                    <img src="{{ url('assets/images/user4.png') }}" class="img-shadow img-3x me-3 rounded-5"
-                      alt="Hospital Admin Templates">
-                    <div class="m-0">
-                      <h6 class="mb-1 fw-semibold">Sophie Michiels</h6>
-                      <p class="mb-1">
-                        Lewis added new doctors training schedule.
-                      </p>
-                      <p class="small m-0 opacity-50">Today, 09:30pm</p>
-                    </div>
-                  </div>
-                </div>
-                <!-- Messages list ends -->
+       
 
               </div>
-              <!-- Scroll ends -->
+         
 
               <!-- View all button starts -->
               <div class="d-grid m-3">

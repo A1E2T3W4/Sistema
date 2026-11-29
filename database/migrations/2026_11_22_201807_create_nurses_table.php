@@ -7,31 +7,36 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-  public function up(): void
-{
-    Schema::create('nurses', function (Blueprint $table) {
-        $table->id();
+    public function up(): void
+    {
+        Schema::create('nurses', function (Blueprint $table) {
+            $table->id();
 
-        $table->string('name');
-        $table->date('dateOfBirth')->nullable();
-        $table->string('gender')->nullable();
-        $table->string('BI')->nullable();
-        $table->string('email')->nullable();
-        $table->string('phone')->nullable();
-        $table->string('address')->nullable();
-        $table->string('photo')->nullable();
+            $table->string('name');
+            $table->date('dateOfBirth')->nullable();
+            $table->string('gender')->nullable();
+            $table->string('BI')->nullable();
+            $table->string('email')->nullable();
+            $table->string('phone')->nullable();
+            $table->string('address')->nullable();
+            $table->string('photo')->nullable();
 
-        $table->foreignId('specialty_id')
-              ->nullable()
-              ->constrained('specialties')
-              ->nullOnDelete();
+            $table->foreignId('specialty_id')
+                ->nullable()
+                ->constrained('specialties')
+                ->nullOnDelete();
 
-        $table->string('professionalRegistration')->nullable();
-        $table->string('position')->nullable();
+            $table->foreignId('load_id')
+                ->nullable()
+                ->constrained('loads');
 
-        $table->timestamps();
-    });
-}
+            $table->string('professionalRegistration')->nullable();
+            $table->string('position')->nullable();
+
+
+            $table->timestamps();
+        });
+    }
 
     public function down(): void
     {

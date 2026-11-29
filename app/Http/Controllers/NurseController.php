@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Nurse;
 use App\Models\Specialty;
+use App\Models\Load;
 
 class NurseController extends Controller
 {
@@ -19,13 +20,15 @@ class NurseController extends Controller
     // FORMULÁRIO DE CADASTRO
     public function create()
     {
-        $specialties = Specialty::all();
+        $specialties = Specialty::orderBy('name')->get();
+        $loads = Load::orderBy('name')->get();
 
-        return view('admin.nurses.create', compact('specialties'));
+        return view('admin.nurses.create', compact('specialties', 'loads'));
     }
 
     // GUARDAR ENFERMEIRO
     public function store(Request $request)
+
     {
 
 
@@ -70,7 +73,7 @@ class NurseController extends Controller
     {
         $nurse = Nurse::findOrFail($id);
 
-         Nurse::create($request->only([
+        Nurse::create($request->only([
             'name',
             'dateOfBirth',
             'gender',
@@ -84,7 +87,7 @@ class NurseController extends Controller
             'position',
         ]));
 
- 
+
 
         return redirect()
             ->route('nurses.index')

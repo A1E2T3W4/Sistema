@@ -130,29 +130,30 @@
                 </a>
 
                 <ul class="treeview-menu">
-                    <li><a href="#">Lista de Exames</a></li>
-                    <li><a href="#">Novo Exame</a></li>
+                    <li><a href="{{ route('exams.index') }}">Lista de Exames</a></li>
+                    <li><a href="{{ route('exams.create') }}">Novo Exame</a></li>
                 </ul>
             </li>
 
-             {{-- ESpecialidades --}}
+             {{-- Areas--}}
             <li class="treeview {{ request()->routeIs('specialties.*') ? 'active open' : '' }}">
                 <a href="#!">
                     <i class="ri-building-2-line"></i>
-                    <span class="menu-text">Especialidades</span>
+                    <span class="menu-text">Areas</span>
                 </a>
 
                 <ul class="treeview-menu">
+                     <li>
+                        <a href="{{ route('specialties.create') }}" wire:navigate>
+                            Cadastro
+                        </a>
+                    </li>
                     <li>
                         <a href="{{ route('specialties.index') }}" wire:navigate>
-                            Lista de especialidades
+                            Especialidade
                         </a>
                     </li>
-                    <li>
-                        <a href="{{ route('specialties.create') }}" wire:navigate>
-                            Nova Especialidade
-                        </a>
-                    </li>
+                   
                 </ul>
             </li>
 
