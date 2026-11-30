@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Department;
 use App\Models\Nurse;
 use Illuminate\Http\Request;
 use App\Models\Specialty;
 use App\Models\Load;
+use App\Models\Qualification;
 
 class SpecialtyController extends Controller
 {
@@ -101,18 +103,39 @@ public function createPosition()
 
 public function storePosition(Request $request)
 {
-    $request->validate([
-        'name' => 'required|string|max:255',
-        'description' => 'nullable|string',
-    ]);
+ Load::create($request->only([
+            'name',
+            'description',
+        ]));
 
-    Load::create([
-        'name' => $request->name,
-        'description' => $request->description,
-    ]);
-
-    return redirect()->route('patients.index')
+    return redirect()->route('specialties.index')
         ->with('success', 'Cargo cadastrado com sucesso!');
 }
 
+
+  // FORMULÁRIO DE CADASTRO DE CARGO
+public function storeDepartment(Request $request)
+{
+ Department::create($request->only([
+            'name',
+            'description',
+        ]));
+
+    return redirect()->route('specialties.index')
+        ->with('success', 'Departamenro cadastrado com sucesso!');
+}
+
+
+ // FORMULÁRIO DE CADASTRO DE QUALIFICACAÇOES ACADEMKICA
+
+ public function storeQualification(Request $request){
+    Qualification::create($request->only([
+        'name',
+        'description',
+    ]));
+
+    return redirect()->route('specialties.index')->with('sucess', 'Qualificação cadastrada com sucesso');
+ }
+
+ 
 }

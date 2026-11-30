@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Nurse;
 use App\Models\Specialty;
 use App\Models\Load;
+use App\Models\Qualification;
 
 class NurseController extends Controller
 {
@@ -17,13 +18,18 @@ class NurseController extends Controller
         return view('admin.nurses.index', compact('nurses'));
     }
 
-    // FORMULÁRIO DE CADASTRO
+   // FORMULÁRIO DE CADASTRO
     public function create()
     {
         $specialties = Specialty::orderBy('name')->get();
         $loads = Load::orderBy('name')->get();
+        $Qualifications = Qualification::orderBy('name')->get();
 
-        return view('admin.nurses.create', compact('specialties', 'loads'));
+        return view('admin.nurses.create', compact(
+            'specialties',
+            'loads',
+            'Qualifications'
+        ));
     }
 
     // GUARDAR ENFERMEIRO

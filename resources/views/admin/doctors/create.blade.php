@@ -1,4 +1,3 @@
-
 @extends('layouts.main')
 
 @section('title', 'Adicionar Médico')
@@ -84,7 +83,7 @@
                                                         value="{{ old('name') }}">
                                                 </div>
                                                 @error('name')
-                                                    <small class="text-danger">{{ $message }}</small>
+                                                <small class="text-danger">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                         </div>
@@ -102,7 +101,7 @@
                                                         value="{{ old('birthDate') }}">
                                                 </div>
                                                 @error('birthDate')
-                                                    <small class="text-danger">{{ $message }}</small>
+                                                <small class="text-danger">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                         </div>
@@ -116,7 +115,7 @@
                                                     <option value="Feminino" {{ old('gender') == 'Feminino' ? 'selected' : '' }}>Feminino</option>
                                                 </select>
                                                 @error('gender')
-                                                    <small class="text-danger">{{ $message }}</small>
+                                                <small class="text-danger">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                         </div>
@@ -135,7 +134,7 @@
                                                         value="{{ old('BI') }}">
                                                 </div>
                                                 @error('BI')
-                                                    <small class="text-danger">{{ $message }}</small>
+                                                <small class="text-danger">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                         </div>
@@ -154,7 +153,7 @@
                                                         value="{{ old('email') }}">
                                                 </div>
                                                 @error('email')
-                                                    <small class="text-danger">{{ $message }}</small>
+                                                <small class="text-danger">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                         </div>
@@ -173,7 +172,7 @@
                                                         value="{{ old('phone') }}">
                                                 </div>
                                                 @error('phone')
-                                                    <small class="text-danger">{{ $message }}</small>
+                                                <small class="text-danger">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                         </div>
@@ -181,15 +180,25 @@
                                         <div class="col-xxl-3 col-lg-4 col-sm-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Qualificação Académica</label>
-                                                <select name="qualification" class="form-select">
-                                                    <option value="">Seleccionar</option>
-                                                    <option value="Licenciatura" {{ old('qualification') == 'Licenciatura' ? 'selected' : '' }}>Licenciatura</option>
-                                                    <option value="Mestrado" {{ old('qualification') == 'Mestrado' ? 'selected' : '' }}>Mestrado</option>
-                                                    <option value="Doutoramento" {{ old('qualification') == 'Doutoramento' ? 'selected' : '' }}>Doutoramento</option>
-                                                    <option value="Especialização" {{ old('qualification') == 'Especialização' ? 'selected' : '' }}>Especialização</option>
+                                                <select name="qualification_id" class="form-control">
+
+                                                    <option value="">Seleccione uma Qualificação</option>
+
+                                                    @foreach($Qualifications as $qualification)
+
+                                                    <option value="{{ $qualification->id }}"
+                                                        {{ old('qualification_id') == $qualification->id ? 'selected' : '' }}>
+
+                                                        {{ $qualification->name }}
+
+                                                    </option>
+
+                                                    @endforeach
+
                                                 </select>
-                                                @error('qualification')
-                                                    <small class="text-danger">{{ $message }}</small>
+
+                                                @error('qualification_id')
+                                                <small class="text-danger">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                         </div>
@@ -197,20 +206,24 @@
                                         <div class="col-xxl-3 col-lg-4 col-sm-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Especialidade Médica</label>
-                                                <select name="specialty" class="form-select">
-                                                    <option value="">Seleccionar especialidade</option>
-                                                    <option value="Clínica Geral" {{ old('specialty') == 'Clínica Geral' ? 'selected' : '' }}>Clínica Geral</option>
-                                                    <option value="Cardiologia" {{ old('specialty') == 'Cardiologia' ? 'selected' : '' }}>Cardiologia</option>
-                                                    <option value="Pediatria" {{ old('specialty') == 'Pediatria' ? 'selected' : '' }}>Pediatria</option>
-                                                    <option value="Cirurgia Geral" {{ old('specialty') == 'Cirurgia Geral' ? 'selected' : '' }}>Cirurgia Geral</option>
-                                                    <option value="Ginecologia" {{ old('specialty') == 'Ginecologia' ? 'selected' : '' }}>Ginecologia</option>
-                                                    <option value="Ortopedia" {{ old('specialty') == 'Ortopedia' ? 'selected' : '' }}>Ortopedia</option>
-                                                    <option value="Neurologia" {{ old('specialty') == 'Neurologia' ? 'selected' : '' }}>Neurologia</option>
-                                                    <option value="Dermatologia" {{ old('specialty') == 'Dermatologia' ? 'selected' : '' }}>Dermatologia</option>
-                                                    <option value="Oftalmologia" {{ old('specialty') == 'Oftalmologia' ? 'selected' : '' }}>Oftalmologia</option>
+                                                <select name="qualification_id" class="form-control">
+
+                                                    <option value="">Seleccione uma Especialidade</option>
+
+                                                    @foreach($specialties as $specialty)
+
+                                                    <option value="{{ $specialty->id }}"
+                                                        {{ old('specialty_id') == $specialty->id ? 'selected' : '' }}>
+
+                                                        {{ $specialty->name }}
+
+                                                    </option>
+
+                                                    @endforeach
+
                                                 </select>
                                                 @error('specialty')
-                                                    <small class="text-danger">{{ $message }}</small>
+                                                <small class="text-danger">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                         </div>
@@ -218,14 +231,24 @@
                                         <div class="col-xxl-3 col-lg-4 col-sm-6">
                                             <div class="mb-3">
                                                 <label class="form-label">Cargo</label>
-                                                <select name="position" class="form-select">
-                                                    <option value="">Seleccionar cargo</option>
-                                                    <option value="Médico" {{ old('position') == 'Médico' ? 'selected' : '' }}>Médico</option>
-                                                    <option value="Chefe de Departamento" {{ old('position') == 'Chefe de Departamento' ? 'selected' : '' }}>Chefe de Departamento</option>
-                                                    <option value="Director Clínico" {{ old('position') == 'Director Clínico' ? 'selected' : '' }}>Director Clínico</option>
+                                                 <select name="load_id" class="form-control">
+
+                                                    <option value="">Seleccione um cargo</option>
+
+                                                    @foreach($loads as $load)
+
+                                                    <option value="{{ $load->id }}"
+                                                        {{ old('load_id') == $load->id ? 'selected' : '' }}>
+
+                                                        {{ $load->name }}
+
+                                                    </option>
+
+                                                    @endforeach
+
                                                 </select>
                                                 @error('position')
-                                                    <small class="text-danger">{{ $message }}</small>
+                                                <small class="text-danger">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                         </div>
@@ -244,7 +267,7 @@
                                                         value="{{ old('address') }}">
                                                 </div>
                                                 @error('address')
-                                                    <small class="text-danger">{{ $message }}</small>
+                                                <small class="text-danger">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                         </div>
@@ -273,7 +296,7 @@
                                                         accept="image/*">
                                                 </div>
                                                 @error('photo')
-                                                    <small class="text-danger">{{ $message }}</small>
+                                                <small class="text-danger">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                         </div>
@@ -286,7 +309,7 @@
                                                     rows="7"
                                                     placeholder="Descreva a experiência profissional, formação e competências do médico...">{{ old('biography') }}</textarea>
                                                 @error('biography')
-                                                    <small class="text-danger">{{ $message }}</small>
+                                                <small class="text-danger">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                         </div>

@@ -77,7 +77,7 @@ Route::put('/specialties/{id}', [SpecialtyController::class, 'update']) ->name('
 Route::delete('/specialties/{id}', [SpecialtyController::class, 'destroy'])->name('specialties.destroy');
 Route::post('/departments', [SpecialtyController::class, 'storeDepartment'])->name('departments.store');
 Route::post('/positions', [SpecialtyController::class, 'storePosition']) ->name('positions.store');
-Route::post('/qualifications', [SpecialtyController::class, 'storeQualification'])->name('qualifications.store');
+Route::post('/qualification', [SpecialtyController::class, 'storeQualification'])->name('qualification.store');
 
 // FUNCIONÁRIOS
 Route::view('/employees', 'admin.employees.index')->name('employees.index');

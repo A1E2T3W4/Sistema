@@ -4,12 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Doctor;
+use App\Models\Specialty;
+use App\Models\Load;
+use App\Models\Qualification;
 
 class DoctorController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // LISTAR MÉDICOS
     public function index()
     {
         $doctors = Doctor::latest()->paginate(10);
@@ -17,15 +18,21 @@ class DoctorController extends Controller
         return view('admin.doctors.index', compact('doctors'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    // FORMULÁRIO DE CADASTRO
     public function create()
     {
-        return view('admin.doctors.create');
+        $specialties = Specialty::all();
+        $loads = Load::all();
+        $Qualifications = Qualification::all();
+
+        return view('admin.doctors.create', compact(
+            'specialties',
+            'loads',
+            'Qualifications'
+        ));
     }
 
-    // Guardar médico
+    // GUARDAR MÉDICO
     public function store(Request $request)
     {
         Doctor::create($request->only([
@@ -36,8 +43,8 @@ class DoctorController extends Controller
             'email',
             'phone',
             'address',
-            'qualification',
-            'specialty',
+            'qualification_id',
+            'specialty_id',
             'position',
             'biography',
         ]));
@@ -46,51 +53,57 @@ class DoctorController extends Controller
             ->route('doctors.index')
             ->with('success', 'Médico cadastrado com sucesso!');
     }
-    /**
-     * Display the specified resource.
-     */
+
+    // MOSTRAR PERFIL DO MÉDICO
     public function show(string $id)
     {
-        //
+        $doctor = Doctor::findOrFail($id);
+
+        return view('admin.doctors.show', compact('doctor'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    // Mostrar formulário de edição
+    // FORMULÁRIO DE EDIÇÃO
     public function edit($id)
     {
         $doctor = Doctor::findOrFail($id);
 
-        return view('admin.doctors.edit', compact('doctor'));
+        $specialties = Specialty::all();
+        $loads = Load::all();
+        $Qualifications = Qualification::all();
+
+        return view('admin.doctors.edit', compact(
+            'doctor',
+            'specialties',
+            'loads',
+            'Qualifications'
+        ));
     }
-// Actualizar médico
-public function update(Request $request, $id)
-{
-    $doctor = Doctor::findOrFail($id);
 
-    $doctor->update($request->only([
-        'name',
-        'birthDate',
-        'gender',
-        'BI',
-        'email',
-        'phone',
-        'address',
-        'qualification',
-        'specialty',
-        'position',
-        'biography',
-    ]));
+    // ATUALIZAR MÉDICO
+    public function update(Request $request, $id)
+    {
+        $doctor = Doctor::findOrFail($id);
 
-    return redirect()
-        ->route('doctors.index')
-        ->with('success', 'Dados do médico actualizados com sucesso!');
-}
+        $doctor->update($request->only([
+            'name',
+            'birthDate',
+            'gender',
+            'BI',
+            'email',
+            'phone',
+            'address',
+            'qualification_id',
+            'specialty_id',
+            'position',
+            'biography',
+        ]));
 
-    /**
-     * Remove the specified resource from storage.
-     */
+        return redirect()
+            ->route('doctors.index')
+            ->with('success', 'Dados do médico actualizados com sucesso!');
+    }
+
+    // ELIMINAR MÉDICO
     public function destroy(string $id)
     {
         $doctor = Doctor::findOrFail($id);

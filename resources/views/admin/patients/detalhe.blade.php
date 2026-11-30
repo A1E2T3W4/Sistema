@@ -153,7 +153,7 @@
                 <div class="card-header">
                     <h5 class="card-title mb-0">
                         <i class="ri-map-pin-line me-2 text-primary"></i>
-                        Endereço e Localização
+                        Endereço
                     </h5>
                 </div>
 
@@ -171,37 +171,7 @@
         </div>
     </div>
 
-    {{-- Informações Clínicas --}}
-    <div class="row gx-3">
-        <div class="col-sm-12">
-            <div class="card mb-3">
-
-                <div class="card-header">
-                    <h5 class="card-title mb-0">
-                        <i class="ri-heart-pulse-line me-2 text-danger"></i>
-                        Informações Clínicas
-                    </h5>
-                </div>
-
-                <div class="card-body">
-                    <div class="row gx-3">
-
-                       
-
-                        <div class="col-md-6 mb-3">
-                            <small class="text-muted d-block">Observações</small>
-                            <h6 class="mb-0">{{ $patient->observation ?? 'Não informado' }}</h6>
-                        </div>
-
-                        
-
-                      
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+ 
 
     {{-- Informação do Registo --}}
     <div class="row gx-3">

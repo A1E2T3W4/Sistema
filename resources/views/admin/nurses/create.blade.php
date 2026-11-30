@@ -279,6 +279,36 @@
                                                     </div>
                                                 </div>
 
+                                                  {{--Qualificões--}}
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+
+                                                        <label class="form-label">Qualificações Ademicas</label>
+
+                                                        <select name="load_id" class="form-select">
+
+                                                            <option value="">
+                                                                Seleccione uma Qualificação
+                                                            </option>
+
+                                                            @foreach($Qualifications as $qualification)
+
+                                                            <option value="{{ $qualification->id }}"
+                                                                {{ old('load_id') == $load->id ? 'selected' : '' }}>
+                                                                {{ $qualification->name }}
+                                                            </option>
+
+                                                            @endforeach
+
+                                                        </select>
+
+                                                        @error('qualification_id')
+                                                        <small class="text-danger">{{ $message }}</small>
+                                                        @enderror
+
+                                                    </div>
+                                                </div>
+
                                             </div>
                                         </div>
 

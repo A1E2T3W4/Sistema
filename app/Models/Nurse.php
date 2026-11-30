@@ -34,4 +34,11 @@ class Nurse extends Model
     {
         return $this->belongsTo(Load::class, 'load_id');
     }
+
+
+  // Relacionamento com cargo
+  public function qualification()
+    {
+        return $this->belongsTo(Qualification::class, 'qualification_id');
+    }
 }

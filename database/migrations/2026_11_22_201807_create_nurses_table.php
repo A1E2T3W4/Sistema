@@ -30,6 +30,10 @@ return new class extends Migration
                 ->nullable()
                 ->constrained('loads');
 
+             $table->foreignId('qualification_id')
+                ->nullable()
+                ->constrained('qualifications');    
+
             $table->string('professionalRegistration')->nullable();
             $table->string('position')->nullable();
 

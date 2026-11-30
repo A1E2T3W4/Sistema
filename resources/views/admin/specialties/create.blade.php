@@ -62,7 +62,7 @@
             <li class="nav-item" role="presentation">
                 <button class="nav-link"
                     data-bs-toggle="tab"
-                    data-bs-target="#qualifications"
+                    data-bs-target="#qualification"
                     type="button">
                     <i class="ri-graduation-cap-line me-1"></i>
                     Qualificações Académicas
@@ -215,12 +215,12 @@
             {{-- ========================================= --}}
 
             <div class="tab-pane fade"
-                id="qualifications"
+                id="qualification"
                 role="tabpanel">
 
                 <h5 class="mb-4">Adicionar Qualificação Académica</h5>
 
-                <form action="{{ route('qualifications.store') }}" method="POST">
+                <form action="{{ route('qualification.store') }}" method="POST">
                     @csrf
 
                     <div class="form-group mb-3">
