@@ -1,137 +1,87 @@
-<!DOCTYPE html>
-<html lang="pt">
+<!doctype html>
+<html lang="en">
+<!-- Mirrored from bootstrapget.com/demos/medflex-medical-admin-template/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 31 Jan 2025 10:04:47 GMT -->
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Sistema de Gestão Hospitalar')</title>
-    <meta name="description" content="Sistema de Gestão Hospitalar">
-    <link rel="shortcut icon" href="{{ asset('assets/images/favicon.svg') }}">
-    <link rel="stylesheet" href="{{ asset('assets/fonts/remix/remixicon.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/main.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/vendor/overlay-scroll/OverlayScrollbars.min.css') }}">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@yield('title')</title>
 
-    @stack('styles')
-    @livewireStyles
+    <!-- Meta -->
+    <meta
+        name="description"
+        content="Marketplace for Bootstrap Admin Dashboards" />
+    <meta
+        property="og:title"
+        content="Admin Templates - Dashboard Templates" />
+    <meta
+        property="og:description"
+        content="Marketplace for Bootstrap Admin Dashboards" />
+    <meta property="og:type" content="Website" />
+    <link rel="shortcut icon" href="{{ asset('assets/images/favicon.svg') }}" />
 
+    <!-- *************
+		************ CSS Files *************
+	************* -->
+    <link rel="stylesheet" href="{{ asset('assets/fonts/remix/remixicon.css') }}" />
+    <link rel="stylesheet" href="{{ asset('assets/css/main.min.css') }}" />
+
+    <!-- *************
+		************ Vendor Css Files *************
+	************ -->
+
+    <!-- Scrollbar CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ asset('assets/vendor/overlay-scroll/OverlayScrollbars.min.css') }}" />
 </head>
 
 <body>
 
-
-    <div id="loading-wrapper">
-        <div class="spin-wrapper">
-
-            <div class="spin">
-                <div class="inner"></div>
-            </div>
-
-            <div class="spin">
-                <div class="inner"></div>
-            </div>
-
-            <div class="spin">
-                <div class="inner"></div>
-            </div>
-
-            <div class="spin">
-                <div class="inner"></div>
-            </div>
-
-            <div class="spin">
-                <div class="inner"></div>
-            </div>
-
-            <div class="spin">
-                <div class="inner"></div>
-            </div>
-
-        </div>
-    </div>
-
-
-
+@include('layouts.preloader')
+    <!-- Page wrapper starts -->
     <div class="page-wrapper">
-
-
         @include('layouts.header')
-
-
-        <div class="main-container" >
-
-
-            @hasSection('sidebar')
-
-            @yield('sidebar')
-
-            @else
-
+        <!-- Main container starts -->
+        <div class="main-container">
             @include('layouts.sidebar')
-
-            @endif
-
-
-
+            <!-- App container starts -->
             <div class="app-container">
-
-
-                {{-- Cabeçalho da página --}}
-                <div class="app-hero-header d-flex align-items-center" >
-
-                    <ol class="breadcrumb">
-
-                        <li class="breadcrumb-item">
-
-                            <i class="ri-home-8-line lh-1 pe-3 me-3 border-end"></i>
-
-                            <a href="{{ route('dashboard') }}">
-                                Início
-                            </a>
-
-                        </li>
-
-                        <li class="breadcrumb-item text-primary" aria-current="page">
-
-                            @yield('page-title', 'Painel de Controlo')
-
-                        </li>
-
-                    </ol>
-
-                </div>
-
-
-                {{-- Conteúdo das páginas --}}
                 @yield('content')
-
-
-
-
+                @include('layouts.footer')
             </div>
-
         </div>
-
     </div>
 
-
-
-    <div class="sidebar-overlay"></div>
+    <!-- *************
+			************ JavaScript Files *************
+		************* -->
+    <!-- Required jQuery first, then Bootstrap Bundle JS -->
     <script src="{{ asset('assets/js/jquery.min.js') }}"></script>
     <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/js/moment.min.js') }}"></script>
-    <script src="{{ asset('assets/vendor/apex/apexcharts.min.js') }}"></script>
+
+    <!-- *************
+			************ Vendor Js Files *************
+		************* -->
+
+    <!-- Overlay Scroll JS -->
     <script src="{{ asset('assets/vendor/overlay-scroll/jquery.overlayScrollbars.min.js') }}"></script>
     <script src="{{ asset('assets/vendor/overlay-scroll/custom-scrollbar.js') }}"></script>
+
+    <!-- Apex Charts -->
+    <script src="{{ asset('assets/vendor/apex/apexcharts.min.js') }}"></script>
+    <script src="{{ asset('assets/vendor/apex/custom/home/patients.js') }}"></script>
+    <script src="{{ asset('assets/vendor/apex/custom/home/treatment.js') }}"></script>
+    <script src="{{ asset('assets/vendor/apex/custom/home/available-beds.js') }}"></script>
+    <script src="{{ asset('assets/vendor/apex/custom/home/earnings.js') }}"></script>
+    <script src="{{ asset('assets/vendor/apex/custom/home/gender-age.js') }}"></script>
+    <script src="{{ asset('assets/vendor/apex/custom/home/claims.js') }}"></script>
+
+    <!-- Custom JS files -->
     <script src="{{ asset('assets/js/custom.js') }}"></script>
-
-
-    {{-- Scripts específicos de cada página --}}
-    @stack('scripts')
-
-
-    @livewireScripts
-
-
 </body>
+
+<!-- Mirrored from bootstrapget.com/demos/medflex-medical-admin-template/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 31 Jan 2025 10:05:24 GMT -->
 
 </html>

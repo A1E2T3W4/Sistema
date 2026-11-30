@@ -5,7 +5,7 @@
     </style>
 
     {{-- PERFIL --}}
-    <a href="{{ route('profile.index') }}" wire:navigate>
+    <a href="#" wire:navigate>
         <div class="sidebar-profile">
 
             <img src="{{ url('assets/images/user6.png') }}"
@@ -123,15 +123,15 @@
 
 
               {{-- Exame --}}
-            <li class="treeview {{ request()->routeIs('nurses.*') ? 'active open' : '' }}">
+            <li class="treeview ">
                 <a href="#!">
                    <i class="ri-dossier-line"></i>
                     <span class="menu-text">Exame</span>
                 </a>
 
                 <ul class="treeview-menu">
-                    <li><a href="{{ route('exams.index') }}">Lista de Exames</a></li>
-                    <li><a href="{{ route('exams.create') }}">Novo Exame</a></li>
+                    <li><a href="">Lista de Exames</a></li>
+                    <li><a href="">Novo Exame</a></li>
                 </ul>
             </li>
 
@@ -144,12 +144,12 @@
 
                 <ul class="treeview-menu">
                      <li>
-                        <a href="{{ route('specialties.create') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Cadastro
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('specialties.index') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Especialidade
                         </a>
                     </li>
@@ -172,17 +172,17 @@
 
                 <ul class="treeview-menu">
                     <li>
-                        <a href="{{ route('employees.index') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Lista de Funcionários
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('employees.create') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Novo Funcionário
                         </a>
                     </li>
                     <li>
-                        <a href="{{ url('/attendance') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Presenças
                         </a>
                     </li>
@@ -199,12 +199,12 @@
 
                 <ul class="treeview-menu">
                     <li>
-                        <a href="{{ route('schedules.index') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Lista de Agendamentos
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('schedules.create') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Novo Agendamento
                         </a>
                     </li>
@@ -222,22 +222,22 @@
 
                 <ul class="treeview-menu">
                     <li>
-                        <a href="{{ route('invoices.index') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Facturas
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('payments.index') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Pagamentos
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('expenses.index') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Despesas
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('taxes.index') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Impostos
                         </a>
                     </li>
@@ -246,7 +246,7 @@
 
             {{-- ACTIVIDADES --}}
             <li class="{{ request()->routeIs('activities.index') ? 'active' : '' }}">
-                <a href="{{ route('activities.index') }}">
+                <a href="">
                     <i class="ri-history-line"></i>
                     <span class="menu-text">Actividades</span>
                 </a>
@@ -261,12 +261,12 @@
 
                 <ul class="treeview-menu">
                     <li>
-                        <a href="{{ route('reports.expenses') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Relatório de Despesas
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('reports.invoices') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Relatório de Facturas
                         </a>
                     </li>
@@ -282,43 +282,43 @@
 
                 <ul class="treeview-menu">
                     <li>
-                        <a href="{{ route('settings.index') }}">Configurações Gerais</a>
+                        <a href="">Configurações Gerais</a>
                     </li>
                     <li>
-                        <a href="{{ route('settings.localization.index') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Localização
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('settings.theme.index') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Tema
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('settings.roles.roles') }}" wire:navigate>
+                        <a href="}" wire:navigate>
                             Funções e Permissões
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('settings.roles.create-role') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Nova Função
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('settings.email') }}" wire:navigate>Email</a>
+                        <a href="" wire:navigate>Email</a>
                     </li>
                     <li>
-                        <a href="{{ route('settings.invoice-settings.index') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Configurações de Facturas
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('settings.notification') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Notificações
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('settings.password') }}" wire:navigate>
+                        <a href="" wire:navigate>
                             Palavra-passe
                         </a>
                     </li>
@@ -327,7 +327,7 @@
 
             {{-- CALENDÁRIO --}}
             <li class="{{ request()->routeIs('calendar.index') ? 'active' : '' }}">
-                <a href="{{ route('calendar.index') }}" wire:navigate>
+                <a href="" wire:navigate>
                     <i class="ri-calendar-line"></i>
                     <span class="menu-text">Calendário</span>
                 </a>
