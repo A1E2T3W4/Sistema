@@ -53,7 +53,7 @@ class DoctorController extends Controller
         ]));
 
         return redirect()
-            ->route('doctors.list.index')
+            ->route('doctors.index')
             ->with('success', 'Médico cadastrado com sucesso!');
     }
 

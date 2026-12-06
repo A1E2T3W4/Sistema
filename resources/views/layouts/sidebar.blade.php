@@ -135,6 +135,18 @@
                 </ul>
             </li>
 
+             <li class="treeview {{ request()->routeIs('specialty.*') ? 'active open' : '' }}">
+                <a href="#!">
+                    <i class="ri-stethoscope-line"></i>
+                    <span class="menu-text">Especialidade</span>
+                </a>
+
+                <ul class="treeview-menu">
+                    <li><a href="{{ route('specialties.index') }}">Lista de Triagem</a></li>
+                    <li><a href="{{ route('specialties.create') }}">Nova Triagem</a></li>
+                </ul>
+            </li>
+
              {{-- Areas--}}
             <li class="treeview {{ request()->routeIs('specialties.*') ? 'active open' : '' }}">
                 <a href="#!">

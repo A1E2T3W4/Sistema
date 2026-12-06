@@ -21,7 +21,7 @@ class SpecialtyController extends Controller
     {
         $specialties = Specialty::latest()->paginate(10);
 
-        return view('admin.specialties.index', compact('specialties'));
+        return view('admin.Specialty.List.index', compact('specialties'));
     }
 
 
@@ -30,7 +30,7 @@ class SpecialtyController extends Controller
     // FORMULÁRIO DE CADASTRO
     public function create()
     {
-        return view('admin.specialties.create');
+        return view('admin.Specialty.create.index');
     }
 
     // GUARDAR ESPECIALIDADE

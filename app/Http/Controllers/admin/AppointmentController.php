@@ -39,7 +39,6 @@ class AppointmentController extends Controller
         Appointment::create($request->only([
             'nurse',
             'message',
-            'status',
         ]));
 
         return redirect()

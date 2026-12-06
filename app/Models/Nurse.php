@@ -10,18 +10,19 @@ class Nurse extends Model
 {
     protected $table = 'nurses';
 
-    protected $fillable = [
-        'name',
-        'dateOfBirth',
-        'gender',
-        'BI',
-        'email',
-        'phone',
-        'address',
-        'photo',
-        'professionalRegistration',
-        
-    ];
+   protected $fillable = [
+    'name',
+    'dateOfBirth',
+    'gender',
+    'BI',
+    'email',
+    'phone',
+    'address',
+    'photo',
+    'specialty_id',
+    'professionalRegistration',
+    'position',
+];
 
     // Relacionamento com especialidade
     public function specialty()

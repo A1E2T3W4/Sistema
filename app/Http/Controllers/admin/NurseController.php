@@ -20,7 +20,7 @@ class NurseController extends Controller
         return view('admin.nurses.List.index', compact('nurses'));
     }
 
-   // FORMULÁRIO DE CADASTRO
+    // FORMULÁRIO DE CADASTRO
     public function create()
     {
         $specialties = Specialty::orderBy('name')->get();
@@ -36,11 +36,8 @@ class NurseController extends Controller
 
     // GUARDAR ENFERMEIRO
     public function store(Request $request)
-
     {
-
-
-        Nurse::create($request->only([
+        $dados = $request->only([
             'name',
             'dateOfBirth',
             'gender',
@@ -48,14 +45,19 @@ class NurseController extends Controller
             'email',
             'phone',
             'address',
-            'photo',
-            'specialty_id',
+            
             'professionalRegistration',
             'position',
-        ]));
+        ]);
+
+        if ($request->hasFile('photo')) {
+            $dados['photo'] = $request->file('photo')->store('nurses', 'public');
+        }
+
+        Nurse::create($dados);
 
         return redirect()
-            ->route('nurses.list.index')
+            ->route('nurses.index')
             ->with('success', 'Enfermeiro registado com sucesso!');
     }
 
@@ -71,9 +73,17 @@ class NurseController extends Controller
     public function edit($id)
     {
         $nurse = Nurse::findOrFail($id);
-        $specialties = Specialty::all();
 
-        return view('admin.nurses.edit', compact('nurse', 'specialties'));
+        $specialties = Specialty::all();
+        $loads = Load::all();
+        $Qualifications = Qualification::all();
+
+        return view('admin.nurses.edit.index', compact(
+            'nurse',
+            'specialties',
+            'loads',
+            'Qualifications'
+        ));
     }
 
     // ATUALIZAR ENFERMEIRO
@@ -90,7 +100,7 @@ class NurseController extends Controller
             'phone',
             'address',
             'photo',
-            'specialty_id',
+        
             'professionalRegistration',
             'position',
         ]));
@@ -98,19 +108,19 @@ class NurseController extends Controller
 
 
         return redirect()
-            ->route('nurses.list.index')
+            ->route('nurses.index')
             ->with('success', 'Dados do enfermeiro actualizados com sucesso!');
     }
 
     // ELIMINAR ENFERMEIRO
-    public function destroy(string $id)
+    public function destroy($id)
     {
         $nurse = Nurse::findOrFail($id);
 
         $nurse->delete();
 
         return redirect()
-            ->route('nurses.list.index')
+            ->route('nurses.index')
             ->with('success', 'Enfermeiro eliminado com sucesso!');
     }
 }

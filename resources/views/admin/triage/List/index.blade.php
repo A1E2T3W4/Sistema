@@ -47,17 +47,7 @@
                                     value="{{ request('search') }}">
                             </div>
 
-                            <div class="col-lg-3 col-md-6 mb-3">
-                                <label class="form-label">Classificação de Risco</label>
-                                <select name="risk_level" class="form-select">
-                                    <option value="">Todas</option>
-                                    <option value="emergency" {{ request('risk_level') == 'emergency' ? 'selected' : '' }}>Emergência</option>
-                                    <option value="very_urgent" {{ request('risk_level') == 'very_urgent' ? 'selected' : '' }}>Muito Urgente</option>
-                                    <option value="urgent" {{ request('risk_level') == 'urgent' ? 'selected' : '' }}>Urgente</option>
-                                    <option value="less_urgent" {{ request('risk_level') == 'less_urgent' ? 'selected' : '' }}>Pouco Urgente</option>
-                                    <option value="non_urgent" {{ request('risk_level') == 'non_urgent' ? 'selected' : '' }}>Não Urgente</option>
-                                </select>
-                            </div>
+                     
 
                             <div class="col-lg-3 col-md-6 mb-3">
                                 <label class="form-label">Estado</label>
@@ -86,10 +76,10 @@
                             <thead>
                                 <tr>
                                     <th>N.º</th>
+                                    <th>Paciente</th>
                                     <th>Data</th>
                                     <th>Temperatura</th>
                                     <th>Pressão Arterial</th>
-                                    <th>Classificação</th>
                                     <th class="text-end">Acções</th>
                                 </tr>
                             </thead>
@@ -102,6 +92,9 @@
                                                 TRI-{{ str_pad($triage->id, 4, '0', STR_PAD_LEFT) }}
                                             </span>
                                         </td>
+
+                                        <td>
+                                            {{ $triage->name ?? '—' }}
 
                                         <td>
                                             {{ $triage->created_at?->format('d/m/Y') }}
@@ -122,16 +115,31 @@
                                             @endif
                                         </td>
 
-                                        <td>
-                                            {{ $triage->riskClassification ?? 'Não definido' }}
-                                        </td>
+                                   
+                                     
 
+                                        </form>
                                         <td class="text-end">
                                             <a href="{{ route('triage.show', $triage->id) }}"
                                                class="btn btn-sm btn-outline-primary"
                                                title="Visualizar">
                                                 <i class="ri-eye-line"></i>
                                             </a>
+                                        </td>
+                                        
+                                        <td>
+                                                 {{-- Eliminar --}}
+                                        <form action="{{ route('triage.destroy', $triage->id) }}" method="POST">
+
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="submit" class="btn btn-danger"
+                                                onclick="return confirm('Tens a certeza que desejas eliminar este paciente?')">
+                                                <i class="ri-delete-bin-line"></i>
+                                            </button>
+
+                                        </form>
                                         </td>
                                     </tr>
                                 @empty

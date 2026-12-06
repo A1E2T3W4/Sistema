@@ -29,26 +29,44 @@
                     </div>
                     @endif
 
-                    <form action="{{ route('triage.store') }}" method="POST">
+                    <form action="{{ route('triage.searchPatient') }}" method="POST">
                         @csrf
 
-                        {{-- Identificação do Paciente --}}
-                        <div class="mb-4">
+                        <div class="mb-3">
+                            <label class="form-label">Pesquisar Paciente</label>
 
-                            <div class="row gx-3">
-                                <div class="col-12">
-                                    <div class="mb-3">
-                                        <label class="form-label">Nome do Paciente</label>
-                                        <input type="text"
-                                            name="patient_name"
-                                            class="form-control"
-                                         
-                                            placeholder="Pesquise por nome">
-                                    </div>
-                                </div>
+                            <div class="input-group">
+                                <input type="text"
+                                    name="name"
+                                    class="form-control"
+                                    value="{{ old('name') }}"
+                                    placeholder="Nome do paciente"
+                                    required>
+
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="ri-search-line me-1"></i>
+                                    Pesquisar
+                                </button>
                             </div>
                         </div>
+                    </form>
 
+                    @if(session('success'))
+                    <div class="alert alert-success">
+                        {{ session('success') }}
+                    </div>
+                    @endif
+
+                    @if(session('error'))
+                    <div class="alert alert-danger">
+                        {{ session('error') }}
+                    </div>
+                    @endif
+
+                    <form action="{{ route('triage.store') }}" method="POST">
+                        @csrf
+                        
+                        <input type="hidden" name="name" value="{{ old('name') }}">
 
 
                         {{-- Sinais Vitais --}}
@@ -88,25 +106,25 @@
                                     </div>
                                 </div>
 
-                            
 
-                            
 
-                                 <div class="col-xxl-3 col-lg-4 col-sm-6">
-                                            <div class="mb-3">
-                                                <label for="height" class="form-label">
-                                                    Altura (cm)
-                                                </label>
 
-                                                <input type="number" step="0.1"
-                                                    name="height"
-                                                    id="height"
-                                                    class="form-control"
-                                                    placeholder="Ex.: 170"
-                                                    value="{{ old('height') }}">
-                                            </div>
 
-                                        </div>
+                                <div class="col-xxl-3 col-lg-4 col-sm-6">
+                                    <div class="mb-3">
+                                        <label for="height" class="form-label">
+                                            Altura (cm)
+                                        </label>
+
+                                        <input type="number" step="0.1"
+                                            name="height"
+                                            id="height"
+                                            class="form-control"
+                                            placeholder="Ex.: 170"
+                                            value="{{ old('height') }}">
+                                    </div>
+
+                                </div>
 
                                 <div class="col-xxl-3 col-lg-4 col-sm-6">
                                     <div class="mb-3">
@@ -122,24 +140,24 @@
                                             value="{{ old('weight') }}">
                                     </div>
 
-                                    
-                                </div>
-                              
-                               {{-- Responsável pela Triagem --}}
-                                 <div class="col-xxl-4 col-lg-4 col-sm-6">
-                                        <div class="mb-3">
-                                            <label for="professional_name" class="form-label">
-                                                Enfermeiro / Técnico Responsável
-                                            </label>
 
-                                            <input type="text"
-                                                name="professional_name"
-                                                id="professional_name"
-                                                class="form-control"
-                                                placeholder="Nome do profissional"
-                                                value="">
-                                        </div>
+                                </div>
+
+                                {{-- Responsável pela Triagem --}}
+                                <div class="col-xxl-4 col-lg-4 col-sm-6">
+                                    <div class="mb-3">
+                                        <label for="professional_name" class="form-label">
+                                            Enfermeiro / Técnico Responsável
+                                        </label>
+
+                                        <input type="text"
+                                            name="professional_name"
+                                            id="professional_name"
+                                            class="form-control"
+                                            placeholder="Nome do profissional"
+                                            value="">
                                     </div>
+                                </div>
                             </div>
 
 

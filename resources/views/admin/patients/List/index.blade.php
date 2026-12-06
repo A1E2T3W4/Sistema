@@ -1,4 +1,3 @@
-
 @extends('layouts.main')
 
 @section('title', 'Lista de Pacientes')
@@ -30,15 +29,15 @@
                 {{-- Mensagem de sucesso --}}
                 @if(session('success'))
 
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
 
-                        {{ session('success') }}
+                    {{ session('success') }}
 
-                        <button type="button" class="btn-close"
-                            data-bs-dismiss="alert" aria-label="Fechar">
-                        </button>
+                    <button type="button" class="btn-close"
+                        data-bs-dismiss="alert" aria-label="Fechar">
+                    </button>
 
-                    </div>
+                </div>
 
                 @endif
 
@@ -49,14 +48,13 @@
 
                         <form action="{{ route('patients.index') }}" method="GET">
 
-                             <input
-                                    type="text"
-                                    id="search"
-                                    name="search"
-                                    class="form-control"
-                                    placeholder="Pesquisar paciente..."
-                                    value="{{ $search ?? '' }}"
-                                >
+                            <input
+                                type="text"
+                                id="search"
+                                name="search"
+                                class="form-control"
+                                placeholder="Pesquisar paciente..."
+                                value="{{ $search ?? '' }}">
 
                         </form>
 
@@ -83,102 +81,97 @@
 
                             @forelse($patients as $patient)
 
-                                <tr>
+                            <tr>
 
-                                    {{-- Nome --}}
-                                    <td>
-                                        <span class="fw-medium">
-                                            {{ $patient->name }}
-                                        </span>
-                                    </td>
+                                {{-- Nome --}}
+                                <td>
+                                    <span class="fw-medium">
+                                        {{ $patient->name }}
+                                    </span>
+                                </td>
 
-                                    {{-- Idade --}}
-                                    <td>
-                                        @if($patient->birthDate)
-                                            {{ \Carbon\Carbon::parse($patient->birthDate)->age }} anos
-                                        @else
-                                            <span class="text-muted">Não informado</span>
-                                        @endif
-                                    </td>
+                                {{-- Idade --}}
+                                <td>
+                                    @if($patient->birthDate)
+                                    {{ \Carbon\Carbon::parse($patient->birthDate)->age }} anos
+                                    @else
+                                    <span class="text-muted">Não informado</span>
+                                    @endif
+                                </td>
 
-                                    {{-- Endereço --}}
-                                    <td>
-                                        {{ $patient->address ?? 'Não informado' }}
-                                    </td>
+                                {{-- Endereço --}}
+                                <td>
+                                    {{ $patient->address ?? 'Não informado' }}
+                                </td>
 
-                                    {{-- Telefone --}}
-                                    <td>
-                                        {{ $patient->phone ?? 'Não informado' }}
-                                    </td>
+                                {{-- Telefone --}}
+                                <td>
+                                    {{ $patient->phone ?? 'Não informado' }}
+                                </td>
 
-                                    {{-- Acções --}}
-                                    <td class="text-end">
+                                {{-- Acções --}}
+                                <td class="text-end">
 
-                                        <div class="d-inline-flex gap-1">
+                                    <div class="d-inline-flex gap-1">
 
-                                            {{-- Visualizar --}}
-                                            <a
-                                                href="{{ route('patients.show', $patient->id) }}"
-                                                class="btn btn-sm btn-outline-primary"
-                                                title="Visualizar"
-                                            >
-                                                <i class="ri-eye-line"></i>
-                                            </a>
-                                       
+                                        {{-- Visualizar --}}
+                                        <a
+                                            href="{{ route('patients.show', $patient->id) }}"
+                                            class="btn btn-sm btn-outline-primary"
+                                            title="Visualizar">
+                                            <i class="ri-eye-line"></i>
+                                        </a>
 
-                                            {{-- Editar --}}
-                                            <a href="{{ route('patients.edit', $patient->id) }}"
-                                                class="btn btn-outline-success btn-sm"
-                                                title="Editar paciente">
 
-                                                <i class="ri-edit-box-line"></i>
+                                        {{-- Editar --}}
+                                        <a href="{{ route('patients.edit', $patient->id) }}"
+                                            class="btn btn-outline-success btn-sm"
+                                            title="Editar paciente">
 
-                                            </a>
+                                            <i class="ri-edit-box-line"></i>
 
-                                            {{-- Eliminar --}}
-                                            <form
-                                                action="{{ route('patients.destroy', $patient->id) }}"
-                                                method="POST"
-                                                onsubmit="return confirm('Tem a certeza de que deseja eliminar este paciente?')">
+                                        </a>
 
-                                                @csrf
-                                                @method('DELETE')
+                                        {{-- Eliminar --}}
+                                        <form action="{{ route('patients.destroy', $patient->id) }}" method="POST">
 
-                                                <button type="submit"
-                                                    class="btn btn-outline-danger btn-sm"
-                                                    title="Eliminar paciente">
+                                            @csrf
+                                            @method('DELETE')
 
-                                                    <i class="ri-delete-bin-line"></i>
+                                            <button type="submit" class="btn btn-danger"
+                                                onclick="return confirm('Tens a certeza que desejas eliminar este paciente?')">
+                                                <i class="ri-delete-bin-line"></i>
+                                            </button>
 
-                                                </button>
+                                        </form>
 
-                                            </form>
+                                        </form>
 
-                                        </div>
+                                    </div>
 
-                                    </td>
+                                </td>
 
-                                </tr>
+                            </tr>
 
                             @empty
 
-                                <tr>
-                                    <td colspan="5" class="text-center py-5">
+                            <tr>
+                                <td colspan="5" class="text-center py-5">
 
-                                        <i class="ri-user-search-line fs-1 text-muted"></i>
+                                    <i class="ri-user-search-line fs-1 text-muted"></i>
 
-                                        <p class="text-muted mb-0 mt-2">
+                                    <p class="text-muted mb-0 mt-2">
 
-                                            @if(!empty($search))
-                                                Nenhum paciente encontrado para "{{ $search }}".
-                                            @else
-                                                Nenhum paciente registado.
-                                            @endif
+                                        @if(!empty($search))
+                                        Nenhum paciente encontrado para "{{ $search }}".
+                                        @else
+                                        Nenhum paciente registado.
+                                        @endif
 
-                                        </p>
+                                    </p>
 
-                                    </td>
-                                </tr>
+                                </td>
+                            </tr>
 
                             @endforelse
 
@@ -191,35 +184,35 @@
                 {{-- Rodapé e paginação --}}
                 @if($patients->total() > 0)
 
-                    <div class="d-flex flex-column flex-md-row
+                <div class="d-flex flex-column flex-md-row
                                 align-items-center justify-content-between
                                 gap-3 mt-3 pt-3 border-top">
 
-                        {{-- Informação dos registos --}}
-                        <div class="text-muted small">
+                    {{-- Informação dos registos --}}
+                    <div class="text-muted small">
 
-                            A mostrar
+                        A mostrar
 
-                            <strong>{{ $patients->firstItem() }}</strong>
+                        <strong>{{ $patients->firstItem() }}</strong>
 
-                            a
+                        a
 
-                            <strong>{{ $patients->lastItem() }}</strong>
+                        <strong>{{ $patients->lastItem() }}</strong>
 
-                            de
+                        de
 
-                            <strong>{{ $patients->total() }}</strong>
+                        <strong>{{ $patients->total() }}</strong>
 
-                            pacientes
-
-                        </div>
-
-                        {{-- Navegação --}}
-                        <div>
-                            {{ $patients->links('pagination::bootstrap-5') }}
-                        </div>
+                        pacientes
 
                     </div>
+
+                    {{-- Navegação --}}
+                    <div>
+                        {{ $patients->links('pagination::bootstrap-5') }}
+                    </div>
+
+                </div>
 
                 @endif
 

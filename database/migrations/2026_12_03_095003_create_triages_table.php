@@ -9,17 +9,23 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+   public function up(): void
     {
         Schema::create('triages', function (Blueprint $table) {
             $table->id();
 
             
             // Sinais vitais
+            $table->string('name');
             $table->decimal('temperature', 4, 1)->nullable();
             $table->string('bloodPressure')->nullable();
             $table->decimal('weight', 6, 2)->nullable();
             $table->decimal('height', 5, 2)->nullable();
+
+              $table->foreignId('patient_id')
+                ->nullable()
+                ->constrained('patients');
+
             $table->date('triageDate')->nullable();
             $table->time('triagetime')->nullable();
             

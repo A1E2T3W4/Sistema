@@ -26,7 +26,7 @@ class PatientController extends Controller
             $patients = Patient::latest()->paginate(10);
         }
 
-        return view('admin.patients.List.index', compact('patients', 'search'));
+        return view('admin.patients.List.index', compact('patients', 'search'));;
     }
 
 
@@ -48,48 +48,58 @@ class PatientController extends Controller
             'BI',
         ]));
 
-        return redirect()->route('patients.list.index')->with('success', 'Paciente cadastrado com sucesso!');
+        return redirect()
+            ->route('patients.index')
+            ->with('success', 'Paciente cadastrado com sucesso!');
     }
 
     // Mostrar formulário de edição
-    public function edit(Patient $patient)
-    {
+    public function edit($id)
+
+   {
+        $patient = Patient::findOrFail($id);
+
         return view('admin.patients.edit.index', compact('patient'));
     }
-
     // Atualizar paciente
-    public function update(Request $request, Patient $patient)
+    public function update(Request $request, $id)
     {
+
+       
+        $patient = Patient::findOrFail($id);
+
         $patient->update($request->only([
             'name',
             'birthDate',
             'gender',
             'phone',
             'address',
-            'BI' . $patient->id,
-  
-        ]));    
-
+            'BI',
+        ]));
 
         return redirect()
-            ->route('patients.list.index')
+            ->route('patients.index')
             ->with('success', 'Paciente atualizado com sucesso!');
     }
-
     // Eliminar paciente
-    public function destroy(Patient $patient)
-    {
-        $patient->delete();
-
-        return redirect()
-            ->route('patients.list.index')
-            ->with('success', 'Paciente eliminado com sucesso!');
-    }
-
-    public function show($id)
+ public function destroy($id)
     {
         $patient = Patient::findOrFail($id);
 
-        return view('admin.patients.detalhe.index', compact('patient'));
+        $patient->delete();
+
+        return redirect()
+            ->route('patients.index')
+            ->with('success', 'Paciente eliminado com sucesso!');
     }
+
+    
+
+       public function show($id)
+    {
+        $patient = Patient::findOrFail($id);
+
+        return view('admin.patients.detail.index', compact('patient'));
+    }
+
 }

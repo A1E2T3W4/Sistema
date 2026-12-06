@@ -50,6 +50,8 @@ Route::get('/triage/create', [TriageController::class, 'create'])->name('triage.
 Route::post('/triage', [TriageController::class, 'store'])->name('triage.store');
 Route::get('/triage/{id}', [TriageController::class, 'show'])->name('triage.show');
 Route::delete('/triage/{id}', [TriageController::class, 'destroy'])->name('triage.destroy');
+Route::get('/triage/patients/search', [TriageController::class, 'searchPatient']) ->name('triage.searchPatient');
+Route::post('/triage/patients/search', [TriageController::class, 'searchPatient']) ->name('triage.Patient.search');
 
 
 // CONSULTAS
