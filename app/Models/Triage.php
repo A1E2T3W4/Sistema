@@ -9,6 +9,7 @@ class Triage extends Model
     protected $table = 'triages';
 
     protected $fillable = [
+        'patient_id',
         'name',
         'temperature',
         'bloodPressure',
@@ -18,7 +19,6 @@ class Triage extends Model
         'triagetime',
     ];
 
-        // Relacionamento com paciente
     public function patient()
     {
         return $this->belongsTo(Patient::class, 'patient_id');

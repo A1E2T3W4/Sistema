@@ -11,23 +11,36 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('doctors', function (Blueprint $table) {
+        Schema::create('nurses', function (Blueprint $table) {
             $table->id();
-
-            $table->string('name');
-            $table->date('birthDate')->nullable();
+             $table->string('name');
+            $table->date('dateOfBirth')->nullable();
             $table->string('gender')->nullable();
             $table->string('BI')->nullable();
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
             $table->string('address')->nullable();
-            $table->string('qualification')->nullable();
-            $table->string('specialty')->nullable();
-            $table->string('position')->nullable();
             $table->string('photo')->nullable();
-            $table->text('biography')->nullable();
+
+            $table->foreignId('specialty_id')
+                ->nullable()
+                ->constrained('specialties')
+                ->nullOnDelete();
+
+            $table->foreignId('load_id')
+                ->nullable()
+                ->constrained('load');
+
+             $table->foreignId('qualification_id')
+                ->nullable()
+                ->constrained('qualification');    
+
+            $table->string('professionalRegistration')->nullable();
+            $table->string('position')->nullable();
+
 
             $table->timestamps();
+
         });
     }
 
@@ -36,6 +49,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('doctors');
+        Schema::dropIfExists('nurses');
     }
 };

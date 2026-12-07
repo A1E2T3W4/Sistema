@@ -130,8 +130,8 @@
                 </a>
 
                 <ul class="treeview-menu">
-                    <li><a href="">Lista de Exames</a></li>
-                    <li><a href="">Novo Exame</a></li>
+                    <li><a href="#">Lista de Exames</a></li>
+                    <li><a href="#">Novo Exame</a></li>
                 </ul>
             </li>
 
@@ -142,8 +142,8 @@
                 </a>
 
                 <ul class="treeview-menu">
-                    <li><a href="{{ route('specialties.index') }}">Lista de Triagem</a></li>
-                    <li><a href="{{ route('specialties.create') }}">Nova Triagem</a></li>
+                    <li><a href="{{ route('specialties.index') }}">Lista de Especialidades</a></li>
+                    <li><a href="{{ route('specialties.create') }}">Nova Especialidade</a></li>
                 </ul>
             </li>
 

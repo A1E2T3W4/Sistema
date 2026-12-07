@@ -7,6 +7,7 @@ use App\Models\Appointment;
 use App\Models\Specialty;
 use App\Models\Patient;
 use App\Models\Doctor;
+use App\Models\Triage;
 use App\Http\Controllers\Controller;
 
 
@@ -76,9 +77,25 @@ class AppointmentController extends Controller
     }
 
 
+
+
+
+
 public function searchPatient(Request $request)
 {
-    $patient = Patient::where('name', 'LIKE', '%' . $request->name . '%')->first();
+    $search = $request->name;
+
+    $patient = Patient::where('name', 'LIKE', '%' . $search . '%')
+        ->orWhere('id', $search)
+        ->first();
+
+    $triage = null;
+
+    if ($patient) {
+        $triage = Triage::where('patient_id', $patient->id)
+            ->orderByDesc('id')
+            ->first();
+    }
 
     $patients = Patient::orderBy('name')->get();
     $doctors = Doctor::orderBy('name')->get();
@@ -90,6 +107,7 @@ public function searchPatient(Request $request)
 
     return view('admin.appointments.create.index', compact(
         'patient',
+        'triage',
         'patients',
         'doctors',
         'specialties',

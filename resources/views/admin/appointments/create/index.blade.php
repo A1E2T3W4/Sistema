@@ -6,7 +6,6 @@
 @section('content')
 
 <div class="app-body">
-
     <div class="row gx-3">
         <div class="col-xl-12">
 
@@ -24,6 +23,7 @@
                     @if($errors->any())
                     <div class="alert alert-danger">
                         <strong>Verifica os seguintes erros:</strong>
+
                         <ul class="mb-0 mt-2">
                             @foreach($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -78,235 +78,90 @@
 
                     <div class="tab-content pt-4">
 
-
+                        {{-- ================================================== --}}
+                        {{-- NOVA CONSULTA --}}
+                        {{-- ================================================== --}}
 
                         <div class="tab-pane fade show active"
                             id="consultation"
                             role="tabpanel">
 
+                            {{-- PESQUISAR PACIENTE --}}
+                            <form action="{{ route('appointments.searchPatient') }}"
+                                method="GET">
 
+                                <div class="row gx-3">
 
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
 
-                            <div class="tab-pane fade show active"
-                                id="consultation"
-                                role="tabpanel">
+                                            <label for="patient_search" class="form-label">
+                                                Pesquisar Paciente
+                                            </label>
 
-                                {{-- FORMULÁRIO DE PESQUISA --}}
-                                <form action="{{ route('appointments.searchPatient') }}"
-                                    method="GET">
+                                            <div class="input-group">
 
-                                    <div class="row gx-3">
-
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-
-                                                <label for="patient_search" class="form-label">
-                                                    Pesquisar Paciente
-                                                </label>
-
-                                                <div class="input-group">
-
-                                                    <input type="text"
-                                                        name="name"
-                                                        id="patient_search"
-                                                        class="form-control"
-                                                        placeholder="Digite o nome do paciente..."
-                                                        value="{{ request('name') }}"
-                                                        required >
-
-                                                    <button type="submit" class="btn btn-primary">
-                                                        <i class="ri-search-line me-1"></i>
-                                                        Pesquisar
-                                                    </button>
-
-                                                </div>
-
-                                                {{-- RESULTADO DA PESQUISA --}}
-                                                @if(request()->has('name'))
-
-                                                @if(isset($patient) && $patient)
-
-                                                <div class="alert alert-success mt-3 mb-0">
-
-                                                    <i class="ri-checkbox-circle-line me-1"></i>
-
-                                                    Paciente encontrado:
-                                                    <strong>{{ $patient->name }}</strong>
-
-                                                </div>
-
-                                                @else
-
-                                                <div class="alert alert-danger mt-3 mb-0">
-
-                                                    <i class="ri-close-circle-line me-1"></i>
-
-                                                    Paciente não encontrado!
-
-                                                </div>
-
-                                                @endif
-
-                                                @endif
-
-                                            </div>
-                                        </div>
-
-                                    </div>
-
-                                </form>
-
-
-                                {{-- FORMULÁRIO DE REGISTO DA CONSULTA --}}
-                                <form action="{{ route('appointments.store') }}"
-                                    method="POST">
-
-                                    @csrf
-
-                                    {{-- ID DO PACIENTE ENCONTRADO --}}
-                                    @if(isset($patient) && $patient)
-
-                                    <input type="hidden"
-                                        name="patient_id"
-                                        value="{{ $patient->id }}">
-
-                                    @endif
-
-                                    <h5 class="mb-3 mt-3">Informações da Consulta</h5>
-
-                                    <div class="row gx-3">
-
-                                        {{-- ESPECIALIDADE --}}
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-
-                                                <label for="specialty_id" class="form-label">
-                                                    Especialidade
-                                                </label>
-
-                                                <select name="specialty_id"
-                                                    id="specialty_id"
-                                                    class="form-select"
-                                                    required>
-
-                                                    <option value="">
-                                                        Seleccionar especialidade
-                                                    </option>
-
-                                                    @foreach($specialties as $specialty)
-
-                                                    <option value="{{ $specialty->id }}"
-                                                        {{ old('specialty_id') == $specialty->id ? 'selected' : '' }}>
-
-                                                        {{ $specialty->name }}
-
-                                                    </option>
-
-                                                    @endforeach
-
-                                                </select>
-
-                                            </div>
-                                        </div>
-
-
-                                        {{-- MÉDICO --}}
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-
-                                                <label for="doctor_id" class="form-label">
-                                                    Médico Responsável
-                                                </label>
-
-                                                <select name="doctor_id"
-                                                    id="doctor_id"
-                                                    class="form-select"
-                                                    required>
-
-                                                    <option value="">
-                                                        Seleccionar médico
-                                                    </option>
-
-                                                    @foreach($doctors as $doctor)
-
-                                                    <option value="{{ $doctor->id }}"
-                                                        {{ old('doctor_id') == $doctor->id ? 'selected' : '' }}>
-
-                                                        {{ $doctor->name }}
-
-                                                    </option>
-
-                                                    @endforeach
-
-                                                </select>
-
-                                            </div>
-                                        </div>
-
-
-                                       
-
-
-                                    
-
-
-                                       
-
-
-                                        {{-- OBSERVAÇÃO --}}
-                                        <div class="col-12">
-                                            <div class="mb-3">
-
-                                                <label for="message" class="form-label">
-                                                    Observação da Consulta
-                                                </label>
-
-                                                <textarea name="message"
-                                                    id="message"
+                                                <input type="text"
+                                                    name="name"
                                                     class="form-control"
-                                                    rows="3"
-                                                    placeholder="Descreva o motivo da consulta">{{ old('message') }}</textarea>
+                                                    placeholder="Digite o nome ou ID do paciente"
+                                                    value="{{ request('name') }}">
+
+                                                <button type="submit" class="btn btn-primary">
+                                                    <i class="ri-search-line me-1"></i>
+                                                    Pesquisar
+                                                </button>
 
                                             </div>
+
+                                            {{-- RESULTADO DA PESQUISA --}}
+                                            @if(request()->has('name'))
+
+                                            @if(isset($patient) && $patient)
+
+                                            <div class="alert alert-success mt-3 mb-0">
+                                                <i class="ri-checkbox-circle-line me-1"></i>
+
+                                                Paciente encontrado:
+                                                <strong>{{ $patient->name }}</strong>
+                                            </div>
+
+                                            @else
+
+                                            <div class="alert alert-danger mt-3 mb-0">
+                                                <i class="ri-close-circle-line me-1"></i>
+                                                Paciente não encontrado!
+                                            </div>
+
+                                            @endif
+
+                                            @endif
+
                                         </div>
-
                                     </div>
 
+                                </div>
 
-                                    {{-- BOTÃO REGISTAR --}}
-                                    <div class="d-flex justify-content-end mt-3">
+                            </form>
 
-                                        <button type="submit"
-                                            class="btn btn-primary"
-                                            @if(!isset($patient) || !$patient) disabled @endif>
-
-                                            <i class="ri-save-line me-1"></i>
-                                            Registar Consulta
-
-                                        </button>
-
-                                    </div>
-
-                                </form>
-
-                            </div>
-
-
-                        </div>
-
-
-
-
-                        <div class="tab-pane fade"
-                            id="triage"
-                            role="tabpanel">
-
-                            <form action="{{ route('triage.store') }}"
+                            {{-- REGISTAR CONSULTA --}}
+                            <form action="{{ route('appointments.store') }}"
                                 method="POST">
 
                                 @csrf
 
-                                <h5 class="mb-3">Registo dos Sinais Vitais</h5>
+                                {{-- ID DO PACIENTE --}}
+                                @if(isset($patient) && $patient)
+
+                                <input type="hidden"
+                                    name="patient_id"
+                                    value="{{ $patient->id }}">
+
+                                @endif
+
+                                <h5 class="mb-3 mt-3">
+                                    Informações da Consulta
+                                </h5>
 
                                 <div class="row gx-3">
 
@@ -314,26 +169,68 @@
                                     <div class="col-md-6">
                                         <div class="mb-3">
 
-                                            <label for="triage_patient" class="form-label">
+                                            <label class="form-label">
                                                 Paciente
                                             </label>
 
-                                            <select name="name"
-                                                id="triage_patient"
+                                            <input type="text"
+                                                class="form-control"
+                                                value="{{ $patient->name ?? '' }}"
+                                                placeholder="Pesquise primeiro o paciente"
+                                                readonly>
+
+                                        </div>
+                                    </div>
+
+                                    {{-- MÉDICO RESPONSÁVEL --}}
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+
+                                            <label class="form-label">
+                                                Médico Responsável
+                                            </label>
+
+                                            <input type="text"
+                                                class="form-control"
+                                                value="{{ $doctor->name ?? '' }}"
+                                                placeholder="Médico não definido"
+                                                readonly>
+
+                                            @if(isset($doctor) && $doctor)
+                                            <input type="hidden"
+                                                name="doctor_id"
+                                                value="{{ $doctor->id }}">
+                                            @endif
+
+                                        </div>
+                                    </div>
+
+                                    {{-- ESPECIALIDADE --}}
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+
+                                            <label for="specialty_id" class="form-label">
+                                                Especialidade
+                                            </label>
+
+                                            <select name="specialty_id"
+                                                id="specialty_id"
                                                 class="form-select"
                                                 required>
 
                                                 <option value="">
-                                                    Seleccionar paciente
+                                                    Seleccionar especialidade
                                                 </option>
 
-                                                @foreach($patients as $patient)
-                                                <option value="{{ $patient->name }}"
-                                                    {{ old('name') == $patient->name ? 'selected' : '' }}>
+                                                @foreach($specialties as $specialty)
 
-                                                    {{ $patient->name }}
+                                                <option value="{{ $specialty->id }}"
+                                                    {{ old('specialty_id') == $specialty->id ? 'selected' : '' }}>
+
+                                                    {{ $specialty->name }}
 
                                                 </option>
+
                                                 @endforeach
 
                                             </select>
@@ -341,106 +238,41 @@
                                         </div>
                                     </div>
 
-                                    {{-- TEMPERATURA --}}
-                                    <div class="col-md-6">
+                                  
+
+                                    
+
+                                    {{-- OBSERVAÇÃO --}}
+                                    <div class="col-12">
                                         <div class="mb-3">
 
-                                            <label for="temperature" class="form-label">
-                                                Temperatura (°C)
+                                            <label for="message" class="form-label">
+                                                Observação da Consulta
                                             </label>
 
-                                            <input type="number"
-                                                step="0.1"
-                                                name="temperature"
-                                                id="temperature"
+                                            <textarea name="message"
+                                                id="message"
                                                 class="form-control"
-                                                placeholder="Ex.: 36.5"
-                                                value="{{ old('temperature') }}">
+                                                rows="3"
+                                                placeholder="Descreva o motivo da consulta">{{ old('message') }}</textarea>
 
                                         </div>
                                     </div>
-
-                                    {{-- PRESSÃO ARTERIAL --}}
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-
-                                            <label for="bloodPressure" class="form-label">
-                                                Pressão Arterial (mmHg)
-                                            </label>
-
-                                            <input type="text"
-                                                name="bloodPressure"
-                                                id="bloodPressure"
-                                                class="form-control"
-                                                placeholder="Ex.: 120/80"
-                                                value="{{ old('bloodPressure') }}">
-
-                                        </div>
-                                    </div>
-
-                                    {{-- ALTURA --}}
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-
-                                            <label for="height" class="form-label">
-                                                Altura (cm)
-                                            </label>
-
-                                            <input type="number"
-                                                step="0.1"
-                                                name="height"
-                                                id="height"
-                                                class="form-control"
-                                                placeholder="Ex.: 170"
-                                                value="{{ old('height') }}">
-
-                                        </div>
-                                    </div>
-
-                                    {{-- PESO --}}
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-
-                                            <label for="weight" class="form-label">
-                                                Peso (kg)
-                                            </label>
-
-                                            <input type="number"
-                                                step="0.1"
-                                                name="weight"
-                                                id="weight"
-                                                class="form-control"
-                                                placeholder="Ex.: 70"
-                                                value="{{ old('weight') }}">
-
-                                        </div>
-                                    </div>
-
-                                     {{-- ENFERMEIRO --}}
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-
-                                                <label for="nurse" class="form-label">
-                                                    Enfermeiro Responsável
-                                                </label>
-
-                                                <input type="text"
-                                                    name="nurse"
-                                                    id="nurse"
-                                                    class="form-control"
-                                                    value="{{ old('nurse') }}"
-                                                    placeholder="Nome do enfermeiro">
-
-                                            </div>
-                                        </div>
 
                                 </div>
 
+                                <input type="hidden" name="status" value="Agendada">
+
+                                {{-- BOTÃO REGISTAR --}}
                                 <div class="d-flex justify-content-end mt-3">
 
-                                    <button type="submit" class="btn btn-primary">
+                                    <button type="submit"
+                                        class="btn btn-primary"
+                                        {{ !isset($patient) || !$patient || !isset($doctor) || !$doctor ? 'disabled' : '' }}>
+
                                         <i class="ri-save-line me-1"></i>
-                                        Registar Triagem
+                                        Registar Consulta
+
                                     </button>
 
                                 </div>
@@ -450,7 +282,115 @@
                         </div>
 
 
-                      {{-- REMARCAR CONSULTA --}}
+
+
+
+                        {{-- ================================================== --}}
+                        {{-- DADOS DA TRIAGEM --}}
+                        {{-- ================================================== --}}
+
+                        <div class="tab-pane fade"
+                            id="triage"
+                            role="tabpanel">
+
+                            <h5 class="mb-3">
+                                Dados da Triagem do Paciente
+                            </h5>
+
+                            @if(isset($patient) && $patient)
+
+                            <div class="alert alert-success mb-3">
+                                <i class="ri-user-line me-1"></i>
+                                Paciente:
+                                <strong>{{ $patient->name }}</strong>
+                                <span class="ms-2">ID: {{ $patient->id }}</span>
+                            </div>
+
+                            @if(isset($triage) && $triage)
+
+                            <div class="alert alert-info">
+                                <i class="ri-heart-pulse-line me-1"></i>
+                                Última triagem registada:
+                                {{ $triage->triageDate ?? 'Data não disponível' }}
+                            </div>
+
+                            <div class="row gx-3">
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Temperatura (°C)</label>
+                                    <input type="text"
+                                        class="form-control"
+                                        value="{{ $triage->temperature ?? 'Não registada' }}"
+                                        readonly>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Pressão Arterial (mmHg)</label>
+                                    <input type="text"
+                                        class="form-control"
+                                        value="{{ $triage->bloodPressure ?? 'Não registada' }}"
+                                        readonly>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Altura (cm)</label>
+                                    <input type="text"
+                                        class="form-control"
+                                        value="{{ $triage->height ?? 'Não registada' }}"
+                                        readonly>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Peso (kg)</label>
+                                    <input type="text"
+                                        class="form-control"
+                                        value="{{ $triage->weight ?? 'Não registado' }}"
+                                        readonly>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Data da Triagem</label>
+                                    <input type="text"
+                                        class="form-control"
+                                        value="{{ $triage->triageDate ?? 'Não registada' }}"
+                                        readonly>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Hora da Triagem</label>
+                                    <input type="text"
+                                        class="form-control"
+                                        value="{{ $triage->triagetime ?? 'Não registada' }}"
+                                        readonly>
+                                </div>
+
+                            </div>
+
+                            @else
+
+                            <div class="alert alert-warning">
+                                Não foi encontrada nenhuma triagem associada ao paciente
+                                com ID {{ $patient->id }}.
+                            </div>
+
+                            @endif
+
+                            @else
+
+                            <div class="alert alert-warning">
+                                Primeiro pesquisa um paciente no separador Nova Consulta
+                                para visualizar os dados da respectiva triagem.
+                            </div>
+
+                            @endif
+
+                        </div>
+
+
+
+                        {{-- ================================================== --}}
+                        {{-- REMARCAR CONSULTA --}}
+                        {{-- ================================================== --}}
 
                         <div class="tab-pane fade"
                             id="reschedule"
@@ -461,7 +401,9 @@
 
                                 @csrf
 
-                                <h5 class="mb-3">Informações da Remarcação</h5>
+                                <h5 class="mb-3">
+                                    Informações da Remarcação
+                                </h5>
 
                                 <div class="row gx-3">
 
@@ -471,9 +413,7 @@
 
                                             <label for="previous_appointment_id"
                                                 class="form-label">
-
                                                 Consulta Anterior
-
                                             </label>
 
                                             <select name="previous_appointment_id"
@@ -486,13 +426,12 @@
                                                 </option>
 
                                                 @foreach($appointments as $appointment)
+
                                                 <option value="{{ $appointment->id }}">
-
                                                     {{ $appointment->patient->name ?? 'Paciente' }}
-                                                    -
-                                                    {{ $appointment->appointment_date }}
-
+                                                    - {{ $appointment->appointment_date }}
                                                 </option>
+
                                                 @endforeach
 
                                             </select>
@@ -506,9 +445,7 @@
 
                                             <label for="reschedule_patient_id"
                                                 class="form-label">
-
                                                 Paciente
-
                                             </label>
 
                                             <select name="patient_id"
@@ -520,12 +457,12 @@
                                                     Seleccionar paciente
                                                 </option>
 
-                                                @foreach($patients as $patient)
-                                                <option value="{{ $patient->id }}">
+                                                @foreach($patients as $item)
 
-                                                    {{ $patient->name }}
-
+                                                <option value="{{ $item->id }}">
+                                                    {{ $item->name }}
                                                 </option>
+
                                                 @endforeach
 
                                             </select>
@@ -539,9 +476,7 @@
 
                                             <label for="reschedule_specialty_id"
                                                 class="form-label">
-
                                                 Especialidade
-
                                             </label>
 
                                             <select name="specialty_id"
@@ -554,11 +489,11 @@
                                                 </option>
 
                                                 @foreach($specialties as $specialty)
+
                                                 <option value="{{ $specialty->id }}">
-
                                                     {{ $specialty->name }}
-
                                                 </option>
+
                                                 @endforeach
 
                                             </select>
@@ -572,9 +507,7 @@
 
                                             <label for="reschedule_doctor_id"
                                                 class="form-label">
-
                                                 Médico Responsável
-
                                             </label>
 
                                             <select name="doctor_id"
@@ -586,12 +519,12 @@
                                                     Seleccionar médico
                                                 </option>
 
-                                                @foreach($doctors as $doctor)
-                                                <option value="{{ $doctor->id }}">
+                                                @foreach($doctors as $item)
 
-                                                    {{ $doctor->name }}
-
+                                                <option value="{{ $item->id }}">
+                                                    {{ $item->name }}
                                                 </option>
+
                                                 @endforeach
 
                                             </select>
@@ -605,9 +538,7 @@
 
                                             <label for="reschedule_date"
                                                 class="form-label">
-
                                                 Nova Data
-
                                             </label>
 
                                             <input type="date"
@@ -625,9 +556,7 @@
 
                                             <label for="reschedule_time"
                                                 class="form-label">
-
                                                 Nova Hora
-
                                             </label>
 
                                             <input type="time"
@@ -645,9 +574,7 @@
 
                                             <label for="reschedule_message"
                                                 class="form-label">
-
                                                 Motivo da Remarcação
-
                                             </label>
 
                                             <textarea name="message"
@@ -662,7 +589,9 @@
 
                                 </div>
 
-                                <input type="hidden" name="status" value="Agendada">
+                                <input type="hidden"
+                                    name="status"
+                                    value="Agendada">
 
                                 <div class="d-flex justify-content-end mt-3">
 
@@ -684,9 +613,6 @@
 
         </div>
     </div>
-
 </div>
-
-
 
 @endsection

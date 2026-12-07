@@ -5,11 +5,11 @@
 
 @section('content')
 
-<div class="row gx-3">
-    <div class="col-sm-12">
+<div class="row gx-3" style="margin: 20px;">
+    <div class="col-sm-12"">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Informações do Paciente</h4>
+                <h4 class="card-title">Cadastro de Paciente</h4>
             </div>
 
             <div class="card-body">
@@ -27,7 +27,7 @@
                                 name="name"
                                 class="form-control"
                                 value="{{ old('name') }}"
-                                placeholder="Nome completo do paciente"
+                                placeholder="Nome completo"
                                 required>
                             @error('name')
                             <small class="text-danger">{{ $message }}</small>
@@ -52,7 +52,7 @@
                                 name="BI"
                                 class="form-control"
                                 value="{{ old('BI') }}"
-                                placeholder="Número do BI">
+                                placeholder="Identificação ">
                         </div>
 
                         {{-- Data de Nascimento --}}

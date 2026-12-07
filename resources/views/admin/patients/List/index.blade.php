@@ -5,7 +5,7 @@
 
 @section('content')
 
-<div class="row gx-3">
+<div class="row gx-3" style="margin: 20px;">
     <div class="col-sm-12">
 
         <div class="card">

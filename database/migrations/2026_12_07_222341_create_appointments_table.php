@@ -13,8 +13,7 @@ return new class extends Migration
     {
         Schema::create('appointments', function (Blueprint $table) {
             $table->id();
-
-            $table->foreignId('patient_id')
+             $table->foreignId('patient_id')
                 ->constrained('patients')
                 ->cascadeOnDelete();
 
@@ -35,13 +34,8 @@ return new class extends Migration
             
             $table->text('message')->nullable();
             $table->date('appointment_date');
-            $table->time('appointment_time');
-
-          
-
-         
-
             $table->timestamps();
+
         });
     }
 
