@@ -55,8 +55,8 @@ Route::post('/triage/patients/search', [TriageController::class, 'searchPatient'
 
 
 // CONSULTAS
+Route::get('/appointments/search-patient', [AppointmentController::class,'searchPatient'])->name('appointments.searchPatient');
 Route::resource('appointments', AppointmentController::class);
-
 
 
 

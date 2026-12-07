@@ -21,4 +21,10 @@ class Doctor extends Model
         'position',
         'biography',
     ];
+
+    public function appointments()
+{
+    return $this->hasMany(Appointment::class);
+}
+
 }

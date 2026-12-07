@@ -61,6 +61,7 @@
                                                      height="40"
                                                      class="rounded-circle"
                                                      style="object-fit: cover;">
+                                                     
                                             @else
                                                 <img src="{{ asset('assets/images/user6.png') }}"
                                                      width="40"

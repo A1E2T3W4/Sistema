@@ -1,4 +1,3 @@
-
 @extends('layouts.main')
 
 @section('title', 'Editar Enfermeiro')
@@ -82,7 +81,7 @@
                                                 </div>
 
                                                 @error('name')
-                                                    <small class="text-danger">{{ $message }}</small>
+                                                <small class="text-danger">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                         </div>
@@ -183,7 +182,7 @@
 
                                                 <div class="border rounded-3 p-3 text-center">
 
-                                                    <img src="{{ $nurse->photo ? asset('storage/'.$nurse->photo) : asset('assets/images/user6.png') }}"
+                                                    <img src="{{ $nurse->photo ? asset('storage/' . $nurse->photo) : asset('assets/images/user6.png') }}"
                                                         class="img-fluid rounded-circle mb-3"
                                                         style="width: 110px; height: 110px; object-fit: cover;"
                                                         alt="Fotografia do enfermeiro">
@@ -195,7 +194,7 @@
                                                 </div>
 
                                                 @error('photo')
-                                                    <small class="text-danger">{{ $message }}</small>
+                                                <small class="text-danger">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                         </div>
@@ -219,17 +218,17 @@
 
                                                             @foreach($specialties as $specialty)
 
-                                                                <option value="{{ $specialty->id }}"
-                                                                    {{ old('specialty_id', $nurse->specialty_id) == $specialty->id ? 'selected' : '' }}>
-                                                                    {{ $specialty->name }}
-                                                                </option>
+                                                            <option value="{{ $specialty->id }}"
+                                                                {{ old('specialty_id', $nurse->specialty_id) == $specialty->id ? 'selected' : '' }}>
+                                                                {{ $specialty->name }}
+                                                            </option>
 
                                                             @endforeach
 
                                                         </select>
 
                                                         @error('specialty_id')
-                                                            <small class="text-danger">{{ $message }}</small>
+                                                        <small class="text-danger">{{ $message }}</small>
                                                         @enderror
 
                                                     </div>
@@ -266,17 +265,17 @@
 
                                                             @foreach($loads as $load)
 
-                                                                <option value="{{ $load->id }}"
-                                                                    {{ old('load_id', $nurse->load_id) == $load->id ? 'selected' : '' }}>
-                                                                    {{ $load->name }}
-                                                                </option>
+                                                            <option value="{{ $load->id }}"
+                                                                {{ old('load_id', $nurse->load_id) == $load->id ? 'selected' : '' }}>
+                                                                {{ $load->name }}
+                                                            </option>
 
                                                             @endforeach
 
                                                         </select>
 
                                                         @error('load_id')
-                                                            <small class="text-danger">{{ $message }}</small>
+                                                        <small class="text-danger">{{ $message }}</small>
                                                         @enderror
 
                                                     </div>
@@ -296,17 +295,17 @@
 
                                                             @foreach($Qualifications as $qualification)
 
-                                                                <option value="{{ $qualification->id }}"
-                                                                    {{ old('qualification_id', $nurse->qualification_id) == $qualification->id ? 'selected' : '' }}>
-                                                                    {{ $qualification->name }}
-                                                                </option>
+                                                            <option value="{{ $qualification->id }}"
+                                                                {{ old('qualification_id', $nurse->qualification_id) == $qualification->id ? 'selected' : '' }}>
+                                                                {{ $qualification->name }}
+                                                            </option>
 
                                                             @endforeach
 
                                                         </select>
 
                                                         @error('qualification_id')
-                                                            <small class="text-danger">{{ $message }}</small>
+                                                        <small class="text-danger">{{ $message }}</small>
                                                         @enderror
 
                                                     </div>

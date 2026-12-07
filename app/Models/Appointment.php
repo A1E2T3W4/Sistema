@@ -8,9 +8,35 @@ class Appointment extends Model
 {
      protected $table = 'appointments';
 
-    protected $fillable = [
+   protected $fillable = [
+    'patient_id',
+    'doctor_id',
+    'specialty_id',
+    'nurse_id',
+    'message',
+    'appointment_date',
+    'appointment_time',
+    'status',
+];
 
-        'message',
-        'status',
-    ];
+ public function patient()
+    {
+        return $this->belongsTo(Patient::class);
+    }
+
+    public function doctor()
+    {
+        return $this->belongsTo(Doctor::class);
+    }
+
+    public function specialty()
+    {
+        return $this->belongsTo(Specialty::class);
+    }
+
+    public function nurse()
+    {
+        return $this->belongsTo(Nurse::class);
+    }
+
 }

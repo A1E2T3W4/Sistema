@@ -16,4 +16,9 @@ class Patient extends Model
         'address',
         'BI',
     ];
+
+    public function appointments()
+{
+    return $this->hasMany(Appointment::class);
+}
 }

@@ -45,7 +45,6 @@ class NurseController extends Controller
             'email',
             'phone',
             'address',
-            
             'professionalRegistration',
             'position',
         ]);
@@ -87,30 +86,34 @@ class NurseController extends Controller
     }
 
     // ATUALIZAR ENFERMEIRO
-    public function update(Request $request, $id)
-    {
-        $nurse = Nurse::findOrFail($id);
+   public function update(Request $request, $id)
+{
+    $nurse = Nurse::findOrFail($id);
 
-        Nurse::create($request->only([
-            'name',
-            'dateOfBirth',
-            'gender',
-            'BI',
-            'email',
-            'phone',
-            'address',
-            'photo',
-        
-            'professionalRegistration',
-            'position',
-        ]));
+    $dados = $request->only([
+        'name',
+        'dateOfBirth',
+        'gender',
+        'BI',
+        'email',
+        'phone',
+        'address',
+        'professionalRegistration',
+        'position',
+    ]);
 
-
-
-        return redirect()
-            ->route('nurses.index')
-            ->with('success', 'Dados do enfermeiro actualizados com sucesso!');
+    if ($request->hasFile('photo')) {
+        $dados['photo'] = $request->file('photo')->store('nurses', 'public');
     }
+
+    $nurse->update($dados);
+
+    return redirect()
+        ->route('nurses.index')
+        ->with('success', 'Dados do enfermeiro actualizados com sucesso!');
+}
+
+
 
     // ELIMINAR ENFERMEIRO
     public function destroy($id)

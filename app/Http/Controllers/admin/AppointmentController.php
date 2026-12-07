@@ -4,7 +4,11 @@ namespace App\Http\Controllers\admin;
 
 use Illuminate\Http\Request;
 use App\Models\Appointment;
+use App\Models\Specialty;
+use App\Models\Patient;
+use App\Models\Doctor;
 use App\Http\Controllers\Controller;
+
 
 
 class AppointmentController extends Controller
@@ -26,8 +30,27 @@ class AppointmentController extends Controller
     // Mostrar formulário de criação
     public function create()
     {
-        return view('admin.appointments.create.index');
-    }
+      
+
+    $patients = Patient::orderBy('name')->get();
+
+    $doctors = Doctor::orderBy('name')->get();
+
+    $specialties = Specialty::orderBy('name')->get();
+
+    $appointments = Appointment::with('patient')
+        ->latest()
+        ->get();
+
+    return view('admin.appointments.create.index', compact(
+        'patients',
+        'doctors',
+        'specialties',
+        'appointments'
+    ));
+}
+
+    
 
 
     /**
@@ -37,14 +60,43 @@ class AppointmentController extends Controller
     public function store(Request $request)
     {
         Appointment::create($request->only([
+            'patient_id',
+            'doctor_id',
+            'specialty_id',
             'nurse',
             'message',
+            'appointment_date',
+            'appointment_time',
+            'status',
         ]));
 
         return redirect()
-            ->route('appointments.list.index')
+            ->route('appointments.index')
             ->with('success', 'Consulta criada com sucesso!');
     }
+
+
+public function searchPatient(Request $request)
+{
+    $patient = Patient::where('name', 'LIKE', '%' . $request->name . '%')->first();
+
+    $patients = Patient::orderBy('name')->get();
+    $doctors = Doctor::orderBy('name')->get();
+    $specialties = Specialty::orderBy('name')->get();
+
+    $appointments = Appointment::with('patient')
+        ->latest()
+        ->get();
+
+    return view('admin.appointments.create.index', compact(
+        'patient',
+        'patients',
+        'doctors',
+        'specialties',
+        'appointments'
+    ));
+}
+
 
 
     /**
@@ -52,7 +104,9 @@ class AppointmentController extends Controller
      */
     public function show(string $id)
     {
-        //
+            $appointment = Appointment::findOrFail($id);
+
+        return view('admin.appointments.show.index', compact('appointment'));
     }
 
   public function edit(string $id)
@@ -65,11 +119,15 @@ class AppointmentController extends Controller
     // Actualizar consulta
     public function update(Request $request, string $id)
     {
-        $appointment = Appointment::findOrFail($id);
+       $appointment = Appointment::findOrFail($id);
 
         $appointment->update($request->only([
+            'doctor_id',
+            'specialty_id',
             'nurse',
             'message',
+            'appointment_date',
+            'appointment_time',
             'status',
         ]));
 
@@ -84,7 +142,7 @@ class AppointmentController extends Controller
     // Eliminar consulta
     public function destroy(string $id)
     {
-        $appointment = Appointment::findOrFail($id);
+         $appointment = Appointment::findOrFail($id);
 
         $appointment->delete();
 

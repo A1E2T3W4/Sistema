@@ -13,7 +13,7 @@
             <div class="card">
                 <div class="card-body">
 
-                   <form action="{{ route('nurses.store') }}" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('nurses.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
                         <div class="custom-tabs-container">
@@ -279,7 +279,7 @@
                                                     </div>
                                                 </div>
 
-                                                  {{--Qualificões--}}
+                                                {{--Qualificões--}}
                                                 <div class="col-md-6">
                                                     <div class="mb-3">
 
