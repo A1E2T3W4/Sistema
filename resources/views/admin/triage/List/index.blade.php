@@ -1,4 +1,3 @@
-
 @extends('layouts.main')
 
 @section('title', 'Lista de Triagens')
@@ -47,7 +46,7 @@
                                     value="{{ request('search') }}">
                             </div>
 
-                     
+
 
                             <div class="col-lg-3 col-md-6 mb-3">
                                 <label class="form-label">Estado</label>
@@ -86,49 +85,57 @@
 
                             <tbody>
                                 @forelse($triages as $triage)
-                                    <tr>
-                                        <td>
-                                            <span class="fw-semibold">
-                                                TRI-{{ str_pad($triage->id, 4, '0', STR_PAD_LEFT) }}
-                                            </span>
-                                        </td>
+                                <tr>
+                                    <td>
+                                        <span class="fw-semibold">
+                                            TRI-{{ str_pad($triage->id, 4, '0', STR_PAD_LEFT) }}
+                                        </span>
+                                    </td>
 
-                                        <td>
-                                            {{ $triage->name ?? '—' }}
+                                    <td>
+                                        {{ $triage->name ?? '—' }}
 
-                                        <td>
-                                            {{ $triage->created_at?->format('d/m/Y') }}
-                                            <br>
-                                            <small class="text-muted">
-                                                {{ $triage->created_at?->format('H:i') }}
-                                            </small>
-                                        </td>
+                                    <td>
+                                        {{ $triage->created_at?->format('d/m/Y') }}
+                                        <br>
+                                        <small class="text-muted">
+                                            {{ $triage->created_at?->format('H:i') }}
+                                        </small>
+                                    </td>
 
-                                        <td>
-                                            {{ $triage->temperature !== null ? number_format($triage->temperature, 1, ',', '.') . ' °C' : '—' }}
-                                        </td>
+                                    <td>
+                                        {{ $triage->temperature !== null ? number_format($triage->temperature, 1, ',', '.') . ' °C' : '—' }}
+                                    </td>
 
-                                        <td>
-                                            {{ $triage->bloodPressure ?? '—' }}
-                                            @if($triage->bloodPressure)
-                                                mmHg
-                                            @endif
-                                        </td>
+                                    <td>
+                                        {{ $triage->bloodPressure ?? '—' }}
+                                        @if($triage->bloodPressure)
+                                        mmHg
+                                        @endif
+                                    </td>
 
-                                   
-                                     
 
-                                        </form>
-                                        <td class="text-end">
-                                            <a href="{{ route('triage.show', $triage->id) }}"
-                                               class="btn btn-sm btn-outline-primary"
-                                               title="Visualizar">
-                                                <i class="ri-eye-line"></i>
-                                            </a>
-                                        </td>
-                                        
-                                        <td>
-                                                 {{-- Eliminar --}}
+
+
+                                    </form>
+                                    <td class="text-end">
+                                        <a href="{{ route('triage.show', $triage->id) }}"
+                                            class="btn btn-sm btn-outline-primary"
+                                            title="Visualizar">
+                                            <i class="ri-eye-line"></i>
+                                        </a>
+                                    </td>
+
+                                    <td class="text-end">
+                                        <a href="{{ route('triage.edit', $triage->id) }}"
+                                            class="btn btn-primary btn-sm"
+                                            title="Editar">
+                                            <i class="ri-edit-line"></i>
+                                        </a>
+                                    </td>
+
+                                    <td>
+                                        {{-- Eliminar --}}
                                         <form action="{{ route('triage.destroy', $triage->id) }}" method="POST">
 
                                             @csrf
@@ -140,17 +147,17 @@
                                             </button>
 
                                         </form>
-                                        </td>
-                                    </tr>
+                                    </td>
+                                </tr>
                                 @empty
-                                    <tr>
-                                        <td colspan="6" class="text-center py-5">
-                                            <i class="ri-inbox-line fs-2 text-muted"></i>
-                                            <p class="text-muted mb-0 mt-2">
-                                                Nenhuma triagem encontrada.
-                                            </p>
-                                        </td>
-                                    </tr>
+                                <tr>
+                                    <td colspan="6" class="text-center py-5">
+                                        <i class="ri-inbox-line fs-2 text-muted"></i>
+                                        <p class="text-muted mb-0 mt-2">
+                                            Nenhuma triagem encontrada.
+                                        </p>
+                                    </td>
+                                </tr>
                                 @endforelse
                             </tbody>
 
@@ -160,80 +167,80 @@
                     {{-- Paginação personalizada --}}
                     @if($triages->hasPages())
 
-                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-4 pt-3 border-top">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-4 pt-3 border-top">
 
-                            <div class="text-muted small">
-                                A mostrar
-                                <strong>{{ $triages->firstItem() }}</strong>
-                                a
-                                <strong>{{ $triages->lastItem() }}</strong>
-                                de
-                                <strong>{{ $triages->total() }}</strong>
-                                registos
-                            </div>
-
-                            <nav aria-label="Navegação das triagens">
-                                <ul class="pagination pagination-sm mb-0 align-items-center gap-1">
-
-                                    {{-- Página anterior --}}
-                                    @if($triages->onFirstPage())
-                                        <li class="page-item disabled">
-                                            <span class="page-link rounded">
-                                                <i class="ri-arrow-left-s-line"></i>
-                                            </span>
-                                        </li>
-                                    @else
-                                        <li class="page-item">
-                                            <a class="page-link rounded"
-                                               href="{{ $triages->previousPageUrl() }}"
-                                               aria-label="Página anterior">
-                                                <i class="ri-arrow-left-s-line"></i>
-                                            </a>
-                                        </li>
-                                    @endif
-
-                                    {{-- Números das páginas --}}
-                                    @foreach($triages->getUrlRange(
-                                        max(1, $triages->currentPage() - 2),
-                                        min($triages->lastPage(), $triages->currentPage() + 2)
-                                    ) as $page => $url)
-
-                                        <li class="page-item {{ $page == $triages->currentPage() ? 'active' : '' }}">
-                                            <a class="page-link rounded"
-                                               href="{{ $url }}">
-                                                {{ $page }}
-                                            </a>
-                                        </li>
-
-                                    @endforeach
-
-                                    {{-- Próxima página --}}
-                                    @if($triages->hasMorePages())
-                                        <li class="page-item">
-                                            <a class="page-link rounded"
-                                               href="{{ $triages->nextPageUrl() }}"
-                                               aria-label="Próxima página">
-                                                <i class="ri-arrow-right-s-line"></i>
-                                            </a>
-                                        </li>
-                                    @else
-                                        <li class="page-item disabled">
-                                            <span class="page-link rounded">
-                                                <i class="ri-arrow-right-s-line"></i>
-                                            </span>
-                                        </li>
-                                    @endif
-
-                                </ul>
-                            </nav>
-
+                        <div class="text-muted small">
+                            A mostrar
+                            <strong>{{ $triages->firstItem() }}</strong>
+                            a
+                            <strong>{{ $triages->lastItem() }}</strong>
+                            de
+                            <strong>{{ $triages->total() }}</strong>
+                            registos
                         </div>
+
+                        <nav aria-label="Navegação das triagens">
+                            <ul class="pagination pagination-sm mb-0 align-items-center gap-1">
+
+                                {{-- Página anterior --}}
+                                @if($triages->onFirstPage())
+                                <li class="page-item disabled">
+                                    <span class="page-link rounded">
+                                        <i class="ri-arrow-left-s-line"></i>
+                                    </span>
+                                </li>
+                                @else
+                                <li class="page-item">
+                                    <a class="page-link rounded"
+                                        href="{{ $triages->previousPageUrl() }}"
+                                        aria-label="Página anterior">
+                                        <i class="ri-arrow-left-s-line"></i>
+                                    </a>
+                                </li>
+                                @endif
+
+                                {{-- Números das páginas --}}
+                                @foreach($triages->getUrlRange(
+                                max(1, $triages->currentPage() - 2),
+                                min($triages->lastPage(), $triages->currentPage() + 2)
+                                ) as $page => $url)
+
+                                <li class="page-item {{ $page == $triages->currentPage() ? 'active' : '' }}">
+                                    <a class="page-link rounded"
+                                        href="{{ $url }}">
+                                        {{ $page }}
+                                    </a>
+                                </li>
+
+                                @endforeach
+
+                                {{-- Próxima página --}}
+                                @if($triages->hasMorePages())
+                                <li class="page-item">
+                                    <a class="page-link rounded"
+                                        href="{{ $triages->nextPageUrl() }}"
+                                        aria-label="Próxima página">
+                                        <i class="ri-arrow-right-s-line"></i>
+                                    </a>
+                                </li>
+                                @else
+                                <li class="page-item disabled">
+                                    <span class="page-link rounded">
+                                        <i class="ri-arrow-right-s-line"></i>
+                                    </span>
+                                </li>
+                                @endif
+
+                            </ul>
+                        </nav>
+
+                    </div>
 
                     @elseif($triages->total() > 0)
 
-                        <div class="text-muted small mt-3 pt-3 border-top">
-                            A mostrar {{ $triages->total() }} registos.
-                        </div>
+                    <div class="text-muted small mt-3 pt-3 border-top">
+                        A mostrar {{ $triages->total() }} registos.
+                    </div>
 
                     @endif
 

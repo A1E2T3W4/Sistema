@@ -71,7 +71,7 @@
                                         </td>
 
                                         <td>{{ $nurse->name }}</td>
-                                        <td>{{ $nurse->specialty ?? '-' }}</td>
+                                        <td>{{ $nurse->specialty->name ?? '-' }}</td>
                                         <td>{{ $nurse->phone ?? '-' }}</td>
                                         <td>{{ $nurse->email ?? '-' }}</td>
                                         <td>{{ $nurse->position ?? '-' }}</td>

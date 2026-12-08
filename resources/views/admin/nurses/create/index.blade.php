@@ -224,7 +224,7 @@
                                                             @endforeach
 
                                                         </select>
-
+                                                        
                                                         @error('specialty_id')
                                                         <small class="text-danger">{{ $message }}</small>
                                                         @enderror

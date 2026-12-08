@@ -15,7 +15,7 @@ class Specialty extends Model
 
  public function nurses()
     {
-        return $this->hasMany(Nurse::class, 'specialt_id');
+        return $this->hasMany(Nurse::class, 'specialty_id');
     }
 
     public function appointments()

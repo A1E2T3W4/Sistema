@@ -16,13 +16,19 @@ class SpecialtyController extends Controller
     /**
      * Display a listing of the resource.
      */
-    // LISTAR ESPECIALIDADES
-    public function index()
+
+    public function index(Request $request)
     {
-        $specialties = Specialty::latest()->paginate(10);
+        $search = $request->search;
+
+        $specialties = Specialty::where('name', 'LIKE', '%' . $search . '%')
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
 
         return view('admin.Specialty.List.index', compact('specialties'));
     }
+
 
 
 
@@ -43,7 +49,7 @@ class SpecialtyController extends Controller
 
 
         return redirect()
-            ->route('specialties.index');
+            ->route('specialties.index')->with('sucess', 'Especialidade registrada com sucesso');
     }
 
     /**
@@ -68,19 +74,19 @@ class SpecialtyController extends Controller
      * Update the specified resource in storage.
      */
     // ACTUALIZAR ESPECIALIDADE
-    public function update(Request $request, string $id)
-    {
-        $specialty = Specialty::findOrFail($id);
+public function update(Request $request, $id)
+{
+    $specialty = Specialty::findOrFail($id);
 
-        $specialty->update($request->only([
-    'name',
-    'description',
-]));
+    $specialty->update($request->only([
+        'name',
+        'description',
+    ]));
 
-        return redirect()
-            ->route('specialties.index')
-            ->with('success', 'Especialidade actualizada com sucesso!');
-    }
+    return redirect()
+        ->route('specialties.index')
+        ->with('success', 'Especialidade actualizada com sucesso!');
+}
 
     /**
      * Remove the specified resource from storage.
@@ -98,46 +104,45 @@ class SpecialtyController extends Controller
 
 
     // FORMULÁRIO DE CADASTRO DE CARGO
-public function createPosition()
-{
-    return view('admin.positions.create');
-}
+    public function createPosition()
+    {
+        return view('admin.positions.create');
+    }
 
-public function storePosition(Request $request)
-{
- Load::create($request->only([
+    public function storePosition(Request $request)
+    {
+        Load::create($request->only([
             'name',
             'description',
         ]));
 
-    return redirect()->route('specialties.index')
-        ->with('success', 'Cargo cadastrado com sucesso!');
-}
+        return redirect()->route('specialties.index')
+            ->with('success', 'Cargo cadastrado com sucesso!');
+    }
 
 
-  // FORMULÁRIO DE CADASTRO DE CARGO
-public function storeDepartment(Request $request)
-{
- Department::create($request->only([
+    // FORMULÁRIO DE CADASTRO DE CARGO
+    public function storeDepartment(Request $request)
+    {
+        Department::create($request->only([
             'name',
             'description',
         ]));
 
-    return redirect()->route('specialties.index')
-        ->with('success', 'Departamenro cadastrado com sucesso!');
-}
+        return redirect()->route('specialties.index')
+            ->with('success', 'Departamenro cadastrado com sucesso!');
+    }
 
 
- // FORMULÁRIO DE CADASTRO DE QUALIFICACAÇOES ACADEMKICA
+    // FORMULÁRIO DE CADASTRO DE QUALIFICACAÇOES ACADEMKICA
 
- public function storeQualification(Request $request){
-    Qualification::create($request->only([
-        'name',
-        'description',
-    ]));
+    public function storeQualification(Request $request)
+    {
+        Qualification::create($request->only([
+            'name',
+            'description',
+        ]));
 
-    return redirect()->route('specialties.index')->with('sucess', 'Qualificação cadastrada com sucesso');
- }
-
- 
+        return redirect()->route('specialties.index')->with('sucess', 'Qualificação cadastrada com sucesso');
+    }
 }

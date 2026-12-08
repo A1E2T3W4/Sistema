@@ -52,6 +52,9 @@
     Route::delete('/triage/{id}', [TriageController::class, 'destroy'])->name('triage.destroy');
     Route::get('/triage/patients/search', [TriageController::class, 'searchPatient']) ->name('triage.searchPatient');
     Route::post('/triage/patients/search', [TriageController::class, 'searchPatient']) ->name('triage.Patient.search');
+    Route::get('/triage/{id}/edit', [TriageController::class, 'edit'])->name('triage.edit');
+    Route::put('/triage/{id}', [TriageController::class, 'update'])->name('triage.update');
+
 
 
    

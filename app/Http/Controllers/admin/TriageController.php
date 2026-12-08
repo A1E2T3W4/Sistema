@@ -72,6 +72,34 @@ public function searchPatient(Request $request)
 }
 
 
+public function edit($id)
+{
+    $triage = Triage::findOrFail($id);
+
+    return view('admin.triage.edit.index', compact('triage'));
+}
+
+
+public function update(Request $request, $id)
+{
+    $triage = Triage::findOrFail($id);
+
+    $dados = $request->only([
+        'name',
+        'temperature',
+        'bloodPressure',
+        'weight',
+        'height',
+    ]);
+
+    $triage->update($dados);
+
+    return redirect()
+        ->route('triage.index')
+        ->with('success', 'Triagem actualizada com sucesso!');
+}
+
+
     // Mostrar detalhes da triagem
     public function show($id)
     {

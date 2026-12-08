@@ -14,11 +14,11 @@
 
             <div class="m-0">
                 <h5 class="mb-1 profile-name text-nowrap text-truncate">
-                    {{ auth()->user()->name ?? 'Administrador' }}
+                    {{ auth()->user()->name ?? 'Perfil' }}
                 </h5>
 
                 <p class="m-0 small profile-name text-nowrap text-truncate">
-                    Administrador
+                    
                 </p>
             </div>
         </div>
