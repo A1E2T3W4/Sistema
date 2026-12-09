@@ -31,6 +31,9 @@
 
                     <form action="{{ route('triage.searchPatient') }}" method="POST">
                         @csrf
+                  @if(isset($patient) && $patient)
+    <input type="hidden" name="patient_id" value="{{ $patient->id }}">
+@endif
 
                         <div class="mb-3">
                             <label class="form-label">Pesquisar Paciente</label>
@@ -76,6 +79,7 @@
 
                             <div class="row gx-3">
 
+
                                 <div class="col-xxl-3 col-lg-4 col-sm-6">
                                     <div class="mb-3">
 
@@ -83,27 +87,23 @@
                                             Paciente
                                         </label>
 
-                                        {{-- Mostrar o nome do paciente --}}
-                                        <input type="text"
+                                        <input
+                                            type="text"
                                             id="patient_name"
                                             class="form-control"
                                             placeholder="Paciente"
                                             value="{{ $patient->name ?? '' }}"
                                             readonly>
 
-                                        {{-- Enviar o ID verdadeiro do paciente --}}
                                         @if(isset($patient) && $patient)
                                         <input type="hidden"
                                             name="patient_id"
                                             value="{{ $patient->id }}">
-
-                                        <input type="hidden"
-                                            name="name"
-                                            value="{{ $patient->name }}">
                                         @endif
 
                                     </div>
                                 </div>
+
 
 
                                 <div class="col-xxl-3 col-lg-4 col-sm-6">

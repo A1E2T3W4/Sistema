@@ -9,15 +9,10 @@ class Appointment extends Model
 {
      protected $table = 'appointments';
 
-   protected $fillable = [
+protected $fillable = [
     'patient_id',
-    'doctor_id',
     'specialty_id',
-    'nurse_id',
     'message',
-    'appointment_date',
-    'appointment_time',
-    'status',
 ];
 
  public function patient()

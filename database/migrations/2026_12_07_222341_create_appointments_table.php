@@ -18,11 +18,6 @@ return new class extends Migration
                 ->cascadeOnDelete();
 
             
-            $table->foreignId('doctor_id')
-                ->constrained('doctors')
-                ->cascadeOnDelete();
-
-            
             $table->foreignId('specialty_id')
                 ->constrained('specialties')
                 ->cascadeOnDelete();

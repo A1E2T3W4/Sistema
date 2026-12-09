@@ -8,17 +8,18 @@ class Patient extends Model
 {
     protected $table = 'patients';
 
-    protected $fillable = [
-        'name',
-        'birthDate',
-        'gender',
-        'phone',
-        'address',
-        'BI',
-    ];
+  protected $fillable = [
+    'patient_code',
+    'name',
+    'birthDate',
+    'gender',
+    'phone',
+    'address',
+    'BI',
+];
 
     public function appointments()
-{
-    return $this->hasMany(Appointment::class);
-}
+    {
+        return $this->hasMany(Appointment::class);
+    }
 }

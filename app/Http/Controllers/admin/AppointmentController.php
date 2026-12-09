@@ -58,23 +58,18 @@ class AppointmentController extends Controller
      * Store a newly created resource in storage.
      */
     // Guardar consulta
-    public function store(Request $request)
-    {
-        Appointment::create($request->only([
-            'patient_id',
-            'doctor_id',
-            'specialty_id',
-            'nurse',
-            'message',
-            'appointment_date',
-            'appointment_time',
-            'status',
-        ]));
+public function store(Request $request)
+{
+    Appointment::create($request->only([
+        'patient_id',
+        'specialty_id',
+        'message',
+    ]));
 
-        return redirect()
-            ->route('appointments.index')
-            ->with('success', 'Consulta criada com sucesso!');
-    }
+    return redirect()
+        ->route('appointments.index')
+        ->with('success', 'Consulta criada com sucesso!');
+}
 
 
 

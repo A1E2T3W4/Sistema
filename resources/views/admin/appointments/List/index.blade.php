@@ -59,7 +59,7 @@
                             <th>Médico</th>
                             <th>Enfermeiro Responsável</th>
                             <th>Observação da Consulta</th>
-                            <th>Estado</th>
+                           
                             <th class="text-end pe-4">Acções</th>
                         </tr>
                     </thead>
@@ -79,7 +79,7 @@
 
                             {{-- Paciente --}}
                             <td>
-                                {{ $appointment->patient_id ?? 'Não informado' }}
+                                {{ $appointment->patient->name ?? 'Não informado' }}
                             </td>
 
                             {{-- Médico --}}
@@ -99,18 +99,7 @@
                                 </div>
                             </td>
 
-                            {{-- Estado --}}
-                            <td>
-                                @if($appointment->status == 'active')
-                                <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">
-                                    Activa
-                                </span>
-                                @else
-                                <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-2">
-                                    Inactiva
-                                </span>
-                                @endif
-                            </td>
+                          
 
                             {{-- Acções --}}
                             <td class="text-end pe-4">

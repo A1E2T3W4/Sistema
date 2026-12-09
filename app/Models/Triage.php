@@ -8,16 +8,18 @@ class Triage extends Model
 {
     protected $table = 'triages';
 
-    protected $fillable = [
-        'patient_id',
-        'name',
-        'temperature',
-        'bloodPressure',
-        'weight',
-        'height',
-        'triageDate',
-        'triagetime',
-    ];
+   
+protected $fillable = [
+    'patient_id',
+    'name',
+    'temperature',
+    'bloodPressure',
+    'weight',
+    'height',
+    'triageDate',
+    'triagetime',
+];
+
 
     public function patient()
     {

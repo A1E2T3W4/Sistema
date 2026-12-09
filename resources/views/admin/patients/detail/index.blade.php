@@ -16,15 +16,12 @@
                 <div>
                     <h5 class="mb-1">Detalhes do Paciente</h5>
                     <p class="text-muted mb-0">
-                        Consulta das informações pessoais e clínicas do paciente.
+                        Consulta das informações pessoais  do paciente.
                     </p>
                 </div>
 
                 <div class="d-flex gap-2">
-                    <a href="{{ route('patients.index') }}" class="btn btn-outline-secondary">
-                        <i class="ri-arrow-left-line me-1"></i>
-                        Voltar
-                    </a>
+                  
 
                     <a href="{{ route('patients.edit', $patient->id) }}" class="btn btn-primary">
                         <i class="ri-edit-line me-1"></i>

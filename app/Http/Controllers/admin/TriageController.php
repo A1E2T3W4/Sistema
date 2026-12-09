@@ -14,91 +14,98 @@ class TriageController extends Controller
         $search = request('search');
 
         if ($search) {
-
             $triages = Triage::where('name', 'like', '%' . $search . '%')
                 ->latest()
                 ->paginate(10);
         } else {
-
             $triages = Triage::latest()->paginate(10);
         }
 
-        return view('admin.triage.list.index', compact('triages', 'search'));;
+        return view('admin.triage.list.index', compact('triages', 'search'));
     }
 
     // Mostrar formulário de cadastro
     public function create()
     {
-        return view('admin.triage.create.index');
+        $patient = null;
+
+        return view('admin.triage.create.index', compact('patient'));
+    }
+
+    // Pesquisar paciente
+    public function searchPatient(Request $request)
+    {
+        $search = $request->name;
+
+        $patient = Patient::where('name', 'LIKE', '%' . $search . '%')
+            ->orWhere('id', $search)
+            ->first();
+
+        if (!$patient) {
+            return view('admin.triage.create.index', [
+                'patient' => null,
+                'error' => 'Paciente não encontrado!'
+            ]);
+        }
+
+        return view('admin.triage.create.index', compact('patient'));
     }
 
     // Guardar nova triagem
-  public function store(Request $request)
-{
-    $dados = $request->only([
-        'name',
-        'temperature',
-        'bloodPressure',
-        'weight',
-        'height',
-    ]);
+    public function store(Request $request)
+    {
+        $patient = Patient::findOrFail($request->patient_id);
 
-    $dados['triageDate'] = now()->toDateString();
-    $dados['triagetime'] = now()->format('H:i:s');
+        $dados = $request->only([
+            'temperature',
+            'bloodPressure',
+            'weight',
+            'height',
+            'professional_name',
+        ]);
 
-    Triage::create($dados);
+        // Associar a triagem ao paciente encontrado
+        $dados['patient_id'] = $patient->id;
+        $dados['name'] = $patient->name;
 
-    return redirect()
-        ->route('triage.index')
-        ->with('success', 'Triagem registada com sucesso!');
-}
+        // Data e hora automáticas
+        $dados['triageDate'] = now()->toDateString();
+        $dados['triagetime'] = now()->format('H:i:s');
 
+        Triage::create($dados);
 
-public function searchPatient(Request $request)
-{
-    $patient = Patient::where('name', $request->name)->first();
-
-    if ($patient) {
         return redirect()
-            ->back()
-            ->withInput()
-            ->with('success', 'Paciente encontrado: ' . $patient->name);
+            ->route('triage.index')
+            ->with('success', 'Triagem registada com sucesso!');
     }
 
-    return redirect()
-        ->back()
-        ->withInput()
-        ->with('error', 'Paciente não encontrado!');
-}
+    // Editar triagem
+    public function edit($id)
+    {
+        $triage = Triage::findOrFail($id);
 
+        return view('admin.triage.edit.index', compact('triage'));
+    }
 
-public function edit($id)
-{
-    $triage = Triage::findOrFail($id);
+    // Actualizar triagem
+    public function update(Request $request, $id)
+    {
+        $triage = Triage::findOrFail($id);
 
-    return view('admin.triage.edit.index', compact('triage'));
-}
+        $dados = $request->only([
+            'name',
+            'temperature',
+            'bloodPressure',
+            'weight',
+            'height',
+        ]);
 
+        $triage->update($dados);
 
-public function update(Request $request, $id)
-{
-    $triage = Triage::findOrFail($id);
-
-    $dados = $request->only([
-        'name',
-        'temperature',
-        'bloodPressure',
-        'weight',
-        'height',
-    ]);
-
-    $triage->update($dados);
-
-    return redirect()
-        ->route('triage.index')
-        ->with('success', 'Triagem actualizada com sucesso!');
-}
-
+        return redirect()
+            ->route('triage.index')
+            ->with('success', 'Triagem actualizada com sucesso!');
+    }
 
     // Mostrar detalhes da triagem
     public function show($id)

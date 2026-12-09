@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Patient;
 use App\Models\Triage;
 use App\Http\Controllers\Controller;
-
+use App\Models\Doctor;
 
 class DashboardController extends Controller
 {
@@ -18,11 +18,13 @@ class DashboardController extends Controller
     {
         $totalPatients = Patient::count();
         $totalTriages = Triage::count();
+          $totalMedico = Doctor::count();
         $totalAppointments = Appointment::count();
 
         return view('admin.Dashboard.index', compact(
             'totalPatients',
             'totalTriages',
+            'totalMedico',
             'totalAppointments',
         ));
     }

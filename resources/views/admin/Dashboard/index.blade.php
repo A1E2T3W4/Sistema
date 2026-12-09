@@ -104,8 +104,8 @@
                                 </div>
                               </div>
                               <div class="d-flex flex-column">
-                                <h2 class="lh-1">Kz 000</h2>
-                                <p class="m-0">Receita Total</p>
+                                <h2 class="lh-1">{{ $totalMedico }}</h2>
+                                <p class="m-0">Total de Madico</p>
                               </div>
                             </div>
                             <div class="d-flex align-items-end justify-content-between mt-1">
